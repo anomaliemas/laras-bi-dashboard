@@ -1,0 +1,5 @@
+streamlit>=1.42,<2
+pandas>=2.2,<3
+plotly>=5.22,<7
+psycopg2-binary>=2.9,<3
+Pillow>=10,<12

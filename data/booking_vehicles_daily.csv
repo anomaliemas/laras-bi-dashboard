@@ -1,0 +1,2313 @@
+﻿tanggal,kendaraan,jumlah
+2024-01-01,Auto,6
+2024-01-01,Bike,1
+2024-01-01,eBike,2
+2024-01-01,Go Mini,3
+2024-01-01,Go Sedan,7
+2024-01-01,Premier Sedan,3
+2024-01-02,Auto,6
+2024-01-02,Bike,1
+2024-01-02,Go Mini,6
+2024-01-02,Go Sedan,4
+2024-01-02,Premier Sedan,3
+2024-01-02,Uber XL,2
+2024-01-03,Auto,6
+2024-01-03,Bike,6
+2024-01-03,eBike,2
+2024-01-03,Go Mini,4
+2024-01-03,Go Sedan,1
+2024-01-03,Premier Sedan,7
+2024-01-03,Uber XL,1
+2024-01-04,Auto,6
+2024-01-04,Bike,2
+2024-01-04,eBike,2
+2024-01-04,Go Mini,8
+2024-01-04,Go Sedan,5
+2024-01-04,Premier Sedan,3
+2024-01-04,Uber XL,3
+2024-01-05,Auto,6
+2024-01-05,Bike,8
+2024-01-05,eBike,3
+2024-01-05,Go Mini,4
+2024-01-05,Go Sedan,3
+2024-01-05,Premier Sedan,4
+2024-01-05,Uber XL,1
+2024-01-06,Auto,4
+2024-01-06,Bike,5
+2024-01-06,eBike,1
+2024-01-06,Go Mini,10
+2024-01-06,Go Sedan,5
+2024-01-06,Premier Sedan,3
+2024-01-06,Uber XL,1
+2024-01-07,Auto,10
+2024-01-07,Bike,5
+2024-01-07,Go Mini,7
+2024-01-07,Go Sedan,2
+2024-01-07,Premier Sedan,5
+2024-01-07,Uber XL,1
+2024-01-08,Auto,6
+2024-01-08,Bike,4
+2024-01-08,eBike,3
+2024-01-08,Go Mini,6
+2024-01-08,Go Sedan,5
+2024-01-08,Premier Sedan,6
+2024-01-09,Auto,9
+2024-01-09,Bike,4
+2024-01-09,eBike,3
+2024-01-09,Go Mini,3
+2024-01-09,Go Sedan,7
+2024-01-09,Uber XL,1
+2024-01-10,Auto,11
+2024-01-10,Bike,2
+2024-01-10,Go Mini,5
+2024-01-10,Go Sedan,6
+2024-01-11,Auto,7
+2024-01-11,Bike,6
+2024-01-11,eBike,1
+2024-01-11,Go Mini,8
+2024-01-11,Go Sedan,2
+2024-01-11,Premier Sedan,6
+2024-01-11,Uber XL,2
+2024-01-12,Auto,4
+2024-01-12,Bike,4
+2024-01-12,Go Mini,4
+2024-01-12,Go Sedan,4
+2024-01-12,Premier Sedan,3
+2024-01-13,Auto,7
+2024-01-13,Bike,3
+2024-01-13,eBike,2
+2024-01-13,Go Mini,4
+2024-01-13,Go Sedan,4
+2024-01-13,Premier Sedan,1
+2024-01-13,Uber XL,2
+2024-01-14,Auto,8
+2024-01-14,Bike,4
+2024-01-14,eBike,3
+2024-01-14,Go Mini,4
+2024-01-14,Go Sedan,4
+2024-01-14,Premier Sedan,4
+2024-01-14,Uber XL,4
+2024-01-15,Auto,6
+2024-01-15,Bike,5
+2024-01-15,Go Mini,1
+2024-01-15,Go Sedan,8
+2024-01-15,Premier Sedan,4
+2024-01-15,Uber XL,1
+2024-01-16,Auto,8
+2024-01-16,Bike,1
+2024-01-16,eBike,2
+2024-01-16,Go Mini,7
+2024-01-16,Go Sedan,4
+2024-01-16,Premier Sedan,7
+2024-01-16,Uber XL,1
+2024-01-17,Auto,5
+2024-01-17,Bike,6
+2024-01-17,eBike,4
+2024-01-17,Go Mini,10
+2024-01-17,Go Sedan,9
+2024-01-17,Premier Sedan,1
+2024-01-18,Auto,2
+2024-01-18,Bike,3
+2024-01-18,eBike,2
+2024-01-18,Go Mini,6
+2024-01-18,Go Sedan,6
+2024-01-18,Premier Sedan,2
+2024-01-18,Uber XL,1
+2024-01-19,Auto,8
+2024-01-19,Bike,4
+2024-01-19,eBike,2
+2024-01-19,Go Mini,7
+2024-01-19,Go Sedan,4
+2024-01-19,Premier Sedan,3
+2024-01-20,Auto,7
+2024-01-20,Bike,5
+2024-01-20,eBike,2
+2024-01-20,Go Mini,5
+2024-01-20,Go Sedan,1
+2024-01-20,Premier Sedan,5
+2024-01-21,Auto,5
+2024-01-21,Bike,4
+2024-01-21,eBike,4
+2024-01-21,Go Mini,9
+2024-01-21,Go Sedan,2
+2024-01-21,Premier Sedan,5
+2024-01-22,Auto,7
+2024-01-22,Bike,5
+2024-01-22,eBike,3
+2024-01-22,Go Mini,6
+2024-01-22,Go Sedan,4
+2024-01-22,Uber XL,1
+2024-01-23,Auto,5
+2024-01-23,Bike,4
+2024-01-23,eBike,2
+2024-01-23,Go Mini,3
+2024-01-23,Go Sedan,4
+2024-01-23,Premier Sedan,6
+2024-01-24,Auto,10
+2024-01-24,Bike,4
+2024-01-24,eBike,2
+2024-01-24,Go Mini,2
+2024-01-24,Go Sedan,4
+2024-01-24,Premier Sedan,1
+2024-01-24,Uber XL,2
+2024-01-25,Auto,6
+2024-01-25,Bike,4
+2024-01-25,eBike,2
+2024-01-25,Go Mini,4
+2024-01-25,Go Sedan,7
+2024-01-25,Premier Sedan,4
+2024-01-26,Auto,9
+2024-01-26,Bike,4
+2024-01-26,eBike,2
+2024-01-26,Go Mini,5
+2024-01-26,Go Sedan,5
+2024-01-26,Premier Sedan,5
+2024-01-27,Auto,4
+2024-01-27,Bike,1
+2024-01-27,Go Mini,5
+2024-01-27,Go Sedan,6
+2024-01-27,Premier Sedan,3
+2024-01-27,Uber XL,2
+2024-01-28,Auto,16
+2024-01-28,Bike,4
+2024-01-28,eBike,3
+2024-01-28,Go Mini,9
+2024-01-28,Go Sedan,2
+2024-01-28,Premier Sedan,4
+2024-01-29,Auto,9
+2024-01-29,Bike,4
+2024-01-29,eBike,2
+2024-01-29,Go Mini,9
+2024-01-29,Go Sedan,8
+2024-01-29,Uber XL,2
+2024-01-30,Auto,8
+2024-01-30,Bike,5
+2024-01-30,Go Mini,4
+2024-01-30,Go Sedan,7
+2024-01-30,Uber XL,2
+2024-01-31,Auto,10
+2024-01-31,Bike,7
+2024-01-31,eBike,5
+2024-01-31,Go Mini,8
+2024-01-31,Go Sedan,5
+2024-01-31,Premier Sedan,3
+2024-01-31,Uber XL,1
+2024-02-01,Auto,4
+2024-02-01,Bike,2
+2024-02-01,eBike,2
+2024-02-01,Go Mini,2
+2024-02-01,Go Sedan,9
+2024-02-01,Premier Sedan,3
+2024-02-01,Uber XL,1
+2024-02-02,Auto,6
+2024-02-02,Bike,5
+2024-02-02,eBike,1
+2024-02-02,Go Mini,5
+2024-02-02,Go Sedan,4
+2024-02-02,Premier Sedan,4
+2024-02-02,Uber XL,1
+2024-02-03,Auto,11
+2024-02-03,Bike,3
+2024-02-03,eBike,1
+2024-02-03,Go Mini,7
+2024-02-03,Go Sedan,5
+2024-02-03,Premier Sedan,2
+2024-02-04,Auto,8
+2024-02-04,Bike,1
+2024-02-04,Go Mini,8
+2024-02-04,Go Sedan,5
+2024-02-04,Premier Sedan,4
+2024-02-05,Auto,6
+2024-02-05,Bike,2
+2024-02-05,eBike,3
+2024-02-05,Go Mini,3
+2024-02-05,Go Sedan,4
+2024-02-05,Premier Sedan,2
+2024-02-05,Uber XL,1
+2024-02-06,Auto,9
+2024-02-06,Bike,2
+2024-02-06,eBike,5
+2024-02-06,Go Mini,3
+2024-02-06,Go Sedan,5
+2024-02-06,Premier Sedan,7
+2024-02-06,Uber XL,1
+2024-02-07,Auto,4
+2024-02-07,Bike,2
+2024-02-07,eBike,1
+2024-02-07,Go Mini,7
+2024-02-07,Go Sedan,3
+2024-02-07,Premier Sedan,3
+2024-02-07,Uber XL,2
+2024-02-08,Auto,8
+2024-02-08,Bike,7
+2024-02-08,Go Mini,5
+2024-02-08,Go Sedan,2
+2024-02-08,Premier Sedan,1
+2024-02-09,Auto,6
+2024-02-09,Bike,5
+2024-02-09,eBike,2
+2024-02-09,Go Mini,5
+2024-02-09,Go Sedan,4
+2024-02-09,Premier Sedan,3
+2024-02-10,Auto,9
+2024-02-10,Bike,6
+2024-02-10,eBike,1
+2024-02-10,Go Mini,4
+2024-02-10,Go Sedan,6
+2024-02-10,Premier Sedan,5
+2024-02-11,Auto,9
+2024-02-11,Bike,6
+2024-02-11,eBike,2
+2024-02-11,Go Mini,12
+2024-02-11,Go Sedan,7
+2024-02-11,Premier Sedan,3
+2024-02-11,Uber XL,1
+2024-02-12,Auto,10
+2024-02-12,Bike,6
+2024-02-12,eBike,1
+2024-02-12,Go Mini,4
+2024-02-12,Go Sedan,4
+2024-02-12,Uber XL,1
+2024-02-13,Auto,3
+2024-02-13,Bike,1
+2024-02-13,eBike,2
+2024-02-13,Go Mini,9
+2024-02-13,Go Sedan,8
+2024-02-14,Auto,9
+2024-02-14,Bike,3
+2024-02-14,eBike,4
+2024-02-14,Go Mini,7
+2024-02-14,Go Sedan,8
+2024-02-14,Premier Sedan,4
+2024-02-15,Auto,5
+2024-02-15,Bike,3
+2024-02-15,Go Mini,5
+2024-02-15,Go Sedan,7
+2024-02-15,Premier Sedan,2
+2024-02-15,Uber XL,1
+2024-02-16,Auto,10
+2024-02-16,Bike,5
+2024-02-16,Go Mini,5
+2024-02-16,Go Sedan,4
+2024-02-16,Premier Sedan,4
+2024-02-16,Uber XL,2
+2024-02-17,Auto,4
+2024-02-17,Bike,4
+2024-02-17,Go Mini,3
+2024-02-17,Go Sedan,4
+2024-02-17,Premier Sedan,2
+2024-02-17,Uber XL,1
+2024-02-18,Auto,8
+2024-02-18,Bike,4
+2024-02-18,eBike,2
+2024-02-18,Go Mini,6
+2024-02-18,Go Sedan,8
+2024-02-18,Premier Sedan,2
+2024-02-18,Uber XL,1
+2024-02-19,Auto,6
+2024-02-19,Bike,7
+2024-02-19,eBike,4
+2024-02-19,Go Mini,7
+2024-02-19,Go Sedan,4
+2024-02-19,Premier Sedan,5
+2024-02-19,Uber XL,1
+2024-02-20,Auto,11
+2024-02-20,Bike,3
+2024-02-20,eBike,1
+2024-02-20,Go Mini,6
+2024-02-20,Go Sedan,5
+2024-02-20,Premier Sedan,6
+2024-02-21,Auto,5
+2024-02-21,Bike,5
+2024-02-21,eBike,1
+2024-02-21,Go Mini,1
+2024-02-21,Go Sedan,2
+2024-02-21,Premier Sedan,2
+2024-02-22,Auto,7
+2024-02-22,Bike,3
+2024-02-22,eBike,6
+2024-02-22,Go Mini,7
+2024-02-22,Go Sedan,6
+2024-02-22,Premier Sedan,4
+2024-02-23,Auto,7
+2024-02-23,Bike,7
+2024-02-23,eBike,1
+2024-02-23,Go Mini,3
+2024-02-23,Go Sedan,5
+2024-02-23,Premier Sedan,1
+2024-02-23,Uber XL,2
+2024-02-24,Auto,5
+2024-02-24,Bike,2
+2024-02-24,eBike,4
+2024-02-24,Go Mini,3
+2024-02-24,Go Sedan,3
+2024-02-24,Premier Sedan,2
+2024-02-24,Uber XL,1
+2024-02-25,Auto,4
+2024-02-25,Bike,4
+2024-02-25,eBike,2
+2024-02-25,Go Mini,5
+2024-02-25,Go Sedan,7
+2024-02-25,Premier Sedan,5
+2024-02-26,Auto,2
+2024-02-26,Bike,4
+2024-02-26,eBike,2
+2024-02-26,Go Mini,15
+2024-02-26,Go Sedan,8
+2024-02-26,Premier Sedan,3
+2024-02-27,Auto,11
+2024-02-27,Bike,6
+2024-02-27,eBike,2
+2024-02-27,Go Mini,5
+2024-02-27,Go Sedan,7
+2024-02-27,Premier Sedan,6
+2024-02-27,Uber XL,1
+2024-02-28,Auto,5
+2024-02-28,Bike,5
+2024-02-28,Go Mini,8
+2024-02-28,Go Sedan,4
+2024-02-28,Premier Sedan,1
+2024-02-28,Uber XL,1
+2024-02-29,Auto,9
+2024-02-29,Bike,3
+2024-02-29,Go Mini,5
+2024-02-29,Go Sedan,5
+2024-02-29,Premier Sedan,5
+2024-03-01,Auto,7
+2024-03-01,Bike,1
+2024-03-01,eBike,3
+2024-03-01,Go Mini,3
+2024-03-01,Go Sedan,3
+2024-03-01,Premier Sedan,1
+2024-03-01,Uber XL,1
+2024-03-02,Auto,7
+2024-03-02,Bike,4
+2024-03-02,eBike,4
+2024-03-02,Go Mini,7
+2024-03-02,Go Sedan,7
+2024-03-02,Premier Sedan,5
+2024-03-02,Uber XL,2
+2024-03-03,Auto,5
+2024-03-03,Bike,1
+2024-03-03,eBike,3
+2024-03-03,Go Mini,4
+2024-03-03,Go Sedan,10
+2024-03-03,Premier Sedan,2
+2024-03-04,Auto,8
+2024-03-04,Bike,3
+2024-03-04,eBike,2
+2024-03-04,Go Mini,8
+2024-03-04,Go Sedan,3
+2024-03-04,Premier Sedan,5
+2024-03-04,Uber XL,1
+2024-03-05,Auto,5
+2024-03-05,eBike,5
+2024-03-05,Go Mini,9
+2024-03-05,Go Sedan,9
+2024-03-05,Premier Sedan,1
+2024-03-05,Uber XL,1
+2024-03-06,Auto,6
+2024-03-06,Bike,4
+2024-03-06,eBike,1
+2024-03-06,Go Mini,8
+2024-03-06,Go Sedan,7
+2024-03-06,Premier Sedan,3
+2024-03-06,Uber XL,1
+2024-03-07,Auto,10
+2024-03-07,Bike,1
+2024-03-07,eBike,2
+2024-03-07,Go Mini,7
+2024-03-07,Go Sedan,5
+2024-03-07,Premier Sedan,1
+2024-03-08,Auto,5
+2024-03-08,Bike,1
+2024-03-08,eBike,2
+2024-03-08,Go Mini,1
+2024-03-08,Go Sedan,4
+2024-03-08,Premier Sedan,3
+2024-03-09,Auto,7
+2024-03-09,Bike,7
+2024-03-09,eBike,4
+2024-03-09,Go Mini,8
+2024-03-09,Go Sedan,7
+2024-03-09,Premier Sedan,3
+2024-03-09,Uber XL,2
+2024-03-10,Auto,8
+2024-03-10,Bike,6
+2024-03-10,eBike,1
+2024-03-10,Go Mini,3
+2024-03-10,Go Sedan,3
+2024-03-10,Premier Sedan,1
+2024-03-10,Uber XL,1
+2024-03-11,Auto,8
+2024-03-11,Bike,5
+2024-03-11,eBike,3
+2024-03-11,Go Mini,10
+2024-03-11,Go Sedan,4
+2024-03-11,Premier Sedan,6
+2024-03-12,Auto,3
+2024-03-12,Bike,8
+2024-03-12,eBike,3
+2024-03-12,Go Mini,7
+2024-03-12,Go Sedan,7
+2024-03-12,Premier Sedan,8
+2024-03-13,Auto,6
+2024-03-13,Bike,2
+2024-03-13,eBike,1
+2024-03-13,Go Mini,2
+2024-03-13,Go Sedan,4
+2024-03-13,Premier Sedan,2
+2024-03-14,Auto,3
+2024-03-14,Bike,6
+2024-03-14,eBike,1
+2024-03-14,Go Mini,7
+2024-03-14,Go Sedan,4
+2024-03-14,Premier Sedan,6
+2024-03-14,Uber XL,3
+2024-03-15,Auto,9
+2024-03-15,Bike,4
+2024-03-15,eBike,2
+2024-03-15,Go Mini,7
+2024-03-15,Go Sedan,5
+2024-03-15,Premier Sedan,5
+2024-03-15,Uber XL,1
+2024-03-16,Auto,8
+2024-03-16,Bike,5
+2024-03-16,eBike,2
+2024-03-16,Go Mini,4
+2024-03-16,Go Sedan,12
+2024-03-16,Premier Sedan,5
+2024-03-17,Auto,11
+2024-03-17,Bike,3
+2024-03-17,eBike,4
+2024-03-17,Go Mini,6
+2024-03-17,Go Sedan,2
+2024-03-17,Premier Sedan,3
+2024-03-18,Auto,4
+2024-03-18,Bike,4
+2024-03-18,eBike,1
+2024-03-18,Go Sedan,8
+2024-03-18,Premier Sedan,1
+2024-03-18,Uber XL,2
+2024-03-19,Auto,7
+2024-03-19,Bike,4
+2024-03-19,eBike,1
+2024-03-19,Go Mini,3
+2024-03-19,Go Sedan,6
+2024-03-19,Premier Sedan,2
+2024-03-20,Auto,11
+2024-03-20,Bike,3
+2024-03-20,Go Mini,4
+2024-03-20,Go Sedan,5
+2024-03-20,Premier Sedan,4
+2024-03-21,Auto,5
+2024-03-21,Bike,2
+2024-03-21,eBike,7
+2024-03-21,Go Mini,3
+2024-03-21,Go Sedan,4
+2024-03-21,Premier Sedan,1
+2024-03-21,Uber XL,1
+2024-03-22,Auto,5
+2024-03-22,Bike,2
+2024-03-22,eBike,2
+2024-03-22,Go Mini,8
+2024-03-22,Go Sedan,4
+2024-03-22,Premier Sedan,3
+2024-03-23,Auto,3
+2024-03-23,Bike,5
+2024-03-23,Go Mini,4
+2024-03-23,Go Sedan,6
+2024-03-23,Premier Sedan,3
+2024-03-23,Uber XL,1
+2024-03-24,Auto,5
+2024-03-24,Bike,1
+2024-03-24,eBike,1
+2024-03-24,Go Mini,2
+2024-03-24,Go Sedan,4
+2024-03-24,Premier Sedan,4
+2024-03-25,Auto,7
+2024-03-25,Bike,6
+2024-03-25,eBike,2
+2024-03-25,Go Mini,11
+2024-03-25,Go Sedan,4
+2024-03-25,Premier Sedan,4
+2024-03-26,Auto,5
+2024-03-26,Bike,2
+2024-03-26,eBike,1
+2024-03-26,Go Mini,6
+2024-03-26,Go Sedan,4
+2024-03-26,Premier Sedan,2
+2024-03-26,Uber XL,1
+2024-03-27,Auto,6
+2024-03-27,Bike,5
+2024-03-27,eBike,3
+2024-03-27,Go Mini,5
+2024-03-27,Go Sedan,7
+2024-03-27,Premier Sedan,2
+2024-03-27,Uber XL,1
+2024-03-28,Auto,7
+2024-03-28,Bike,7
+2024-03-28,eBike,4
+2024-03-28,Go Mini,5
+2024-03-28,Go Sedan,4
+2024-03-28,Premier Sedan,4
+2024-03-29,Auto,11
+2024-03-29,Bike,6
+2024-03-29,eBike,2
+2024-03-29,Go Mini,7
+2024-03-29,Go Sedan,3
+2024-03-29,Premier Sedan,4
+2024-03-29,Uber XL,1
+2024-03-30,Auto,4
+2024-03-30,Bike,6
+2024-03-30,eBike,1
+2024-03-30,Go Mini,4
+2024-03-30,Go Sedan,4
+2024-03-30,Premier Sedan,3
+2024-03-31,Auto,8
+2024-03-31,Bike,4
+2024-03-31,eBike,1
+2024-03-31,Go Mini,5
+2024-03-31,Go Sedan,4
+2024-03-31,Premier Sedan,6
+2024-03-31,Uber XL,1
+2024-04-01,Auto,6
+2024-04-01,Bike,6
+2024-04-01,eBike,1
+2024-04-01,Go Mini,3
+2024-04-01,Go Sedan,3
+2024-04-01,Premier Sedan,6
+2024-04-02,Auto,9
+2024-04-02,Bike,6
+2024-04-02,eBike,5
+2024-04-02,Go Mini,4
+2024-04-02,Go Sedan,4
+2024-04-02,Premier Sedan,6
+2024-04-02,Uber XL,1
+2024-04-03,Auto,8
+2024-04-03,Bike,7
+2024-04-03,Go Mini,2
+2024-04-03,Go Sedan,4
+2024-04-03,Premier Sedan,2
+2024-04-04,Auto,10
+2024-04-04,Bike,2
+2024-04-04,eBike,3
+2024-04-04,Go Mini,3
+2024-04-04,Go Sedan,8
+2024-04-04,Premier Sedan,4
+2024-04-05,Auto,11
+2024-04-05,Bike,4
+2024-04-05,eBike,4
+2024-04-05,Go Mini,3
+2024-04-05,Go Sedan,6
+2024-04-05,Premier Sedan,4
+2024-04-06,Auto,4
+2024-04-06,Bike,1
+2024-04-06,Go Mini,6
+2024-04-06,Go Sedan,1
+2024-04-06,Premier Sedan,3
+2024-04-06,Uber XL,1
+2024-04-07,Auto,8
+2024-04-07,Bike,6
+2024-04-07,Go Mini,6
+2024-04-07,Go Sedan,6
+2024-04-07,Premier Sedan,3
+2024-04-07,Uber XL,1
+2024-04-08,Auto,5
+2024-04-08,Bike,1
+2024-04-08,Go Mini,5
+2024-04-08,Go Sedan,5
+2024-04-08,Premier Sedan,1
+2024-04-09,Auto,9
+2024-04-09,Bike,5
+2024-04-09,eBike,1
+2024-04-09,Go Mini,11
+2024-04-09,Go Sedan,6
+2024-04-09,Premier Sedan,2
+2024-04-10,Auto,13
+2024-04-10,Bike,6
+2024-04-10,eBike,2
+2024-04-10,Go Mini,3
+2024-04-10,Go Sedan,1
+2024-04-10,Premier Sedan,1
+2024-04-10,Uber XL,1
+2024-04-11,Auto,5
+2024-04-11,Bike,3
+2024-04-11,eBike,1
+2024-04-11,Go Mini,7
+2024-04-11,Go Sedan,6
+2024-04-11,Uber XL,1
+2024-04-12,Auto,12
+2024-04-12,Bike,3
+2024-04-12,eBike,2
+2024-04-12,Go Mini,5
+2024-04-12,Go Sedan,4
+2024-04-12,Premier Sedan,2
+2024-04-12,Uber XL,1
+2024-04-13,Auto,7
+2024-04-13,Bike,1
+2024-04-13,eBike,4
+2024-04-13,Go Mini,4
+2024-04-13,Go Sedan,8
+2024-04-14,Auto,10
+2024-04-14,Bike,3
+2024-04-14,eBike,7
+2024-04-14,Go Mini,4
+2024-04-14,Go Sedan,7
+2024-04-14,Premier Sedan,4
+2024-04-15,Auto,5
+2024-04-15,Bike,10
+2024-04-15,eBike,1
+2024-04-15,Go Mini,5
+2024-04-15,Go Sedan,9
+2024-04-15,Premier Sedan,5
+2024-04-16,Auto,9
+2024-04-16,Bike,1
+2024-04-16,eBike,1
+2024-04-16,Go Mini,2
+2024-04-16,Go Sedan,7
+2024-04-16,Premier Sedan,3
+2024-04-16,Uber XL,1
+2024-04-17,Auto,7
+2024-04-17,Bike,3
+2024-04-17,eBike,1
+2024-04-17,Go Mini,4
+2024-04-17,Go Sedan,4
+2024-04-17,Premier Sedan,4
+2024-04-18,Auto,6
+2024-04-18,Bike,3
+2024-04-18,eBike,2
+2024-04-18,Go Mini,4
+2024-04-18,Go Sedan,7
+2024-04-18,Premier Sedan,1
+2024-04-19,Auto,10
+2024-04-19,Bike,5
+2024-04-19,eBike,1
+2024-04-19,Go Mini,5
+2024-04-19,Go Sedan,2
+2024-04-19,Premier Sedan,3
+2024-04-19,Uber XL,1
+2024-04-20,Auto,7
+2024-04-20,Bike,3
+2024-04-20,eBike,3
+2024-04-20,Go Mini,5
+2024-04-20,Go Sedan,6
+2024-04-20,Premier Sedan,2
+2024-04-21,Auto,6
+2024-04-21,Bike,8
+2024-04-21,eBike,2
+2024-04-21,Go Mini,5
+2024-04-21,Go Sedan,3
+2024-04-21,Premier Sedan,4
+2024-04-21,Uber XL,3
+2024-04-22,Auto,10
+2024-04-22,Bike,6
+2024-04-22,Go Mini,4
+2024-04-22,Go Sedan,4
+2024-04-22,Premier Sedan,4
+2024-04-22,Uber XL,3
+2024-04-23,Auto,8
+2024-04-23,Bike,6
+2024-04-23,eBike,2
+2024-04-23,Go Mini,6
+2024-04-23,Go Sedan,4
+2024-04-23,Premier Sedan,4
+2024-04-24,Auto,8
+2024-04-24,Bike,3
+2024-04-24,eBike,1
+2024-04-24,Go Mini,6
+2024-04-24,Go Sedan,3
+2024-04-24,Premier Sedan,2
+2024-04-24,Uber XL,1
+2024-04-25,Auto,7
+2024-04-25,Bike,1
+2024-04-25,eBike,1
+2024-04-25,Go Mini,6
+2024-04-25,Go Sedan,5
+2024-04-25,Premier Sedan,4
+2024-04-26,Auto,6
+2024-04-26,Bike,1
+2024-04-26,eBike,2
+2024-04-26,Go Mini,7
+2024-04-26,Go Sedan,7
+2024-04-26,Premier Sedan,6
+2024-04-26,Uber XL,1
+2024-04-27,Auto,9
+2024-04-27,Bike,2
+2024-04-27,eBike,2
+2024-04-27,Go Mini,4
+2024-04-27,Go Sedan,3
+2024-04-27,Premier Sedan,5
+2024-04-27,Uber XL,3
+2024-04-28,Auto,8
+2024-04-28,Bike,1
+2024-04-28,Go Mini,3
+2024-04-28,Go Sedan,4
+2024-04-28,Premier Sedan,4
+2024-04-28,Uber XL,1
+2024-04-29,Auto,6
+2024-04-29,Bike,5
+2024-04-29,eBike,3
+2024-04-29,Go Mini,4
+2024-04-29,Go Sedan,6
+2024-04-29,Premier Sedan,5
+2024-04-29,Uber XL,1
+2024-04-30,Auto,5
+2024-04-30,Bike,4
+2024-04-30,eBike,2
+2024-04-30,Go Mini,8
+2024-04-30,Go Sedan,1
+2024-04-30,Premier Sedan,6
+2024-05-01,Auto,3
+2024-05-01,Bike,2
+2024-05-01,eBike,1
+2024-05-01,Go Mini,5
+2024-05-01,Go Sedan,6
+2024-05-01,Premier Sedan,5
+2024-05-01,Uber XL,1
+2024-05-02,Auto,6
+2024-05-02,Bike,4
+2024-05-02,eBike,3
+2024-05-02,Go Mini,1
+2024-05-02,Go Sedan,4
+2024-05-02,Premier Sedan,2
+2024-05-02,Uber XL,1
+2024-05-03,Auto,7
+2024-05-03,Bike,2
+2024-05-03,eBike,3
+2024-05-03,Go Mini,6
+2024-05-03,Go Sedan,7
+2024-05-03,Premier Sedan,1
+2024-05-03,Uber XL,1
+2024-05-04,Auto,5
+2024-05-04,Bike,3
+2024-05-04,eBike,1
+2024-05-04,Go Mini,4
+2024-05-04,Go Sedan,5
+2024-05-04,Premier Sedan,4
+2024-05-05,Auto,5
+2024-05-05,Bike,3
+2024-05-05,eBike,2
+2024-05-05,Go Mini,6
+2024-05-05,Go Sedan,6
+2024-05-05,Premier Sedan,5
+2024-05-06,Auto,7
+2024-05-06,Bike,6
+2024-05-06,eBike,5
+2024-05-06,Go Mini,7
+2024-05-06,Go Sedan,4
+2024-05-06,Premier Sedan,3
+2024-05-06,Uber XL,3
+2024-05-07,Auto,6
+2024-05-07,Bike,4
+2024-05-07,eBike,1
+2024-05-07,Go Mini,5
+2024-05-07,Go Sedan,6
+2024-05-07,Premier Sedan,1
+2024-05-07,Uber XL,2
+2024-05-08,Auto,5
+2024-05-08,Bike,3
+2024-05-08,eBike,1
+2024-05-08,Go Mini,6
+2024-05-08,Go Sedan,6
+2024-05-08,Premier Sedan,4
+2024-05-09,Auto,4
+2024-05-09,Bike,7
+2024-05-09,eBike,4
+2024-05-09,Go Mini,2
+2024-05-09,Go Sedan,2
+2024-05-09,Premier Sedan,2
+2024-05-09,Uber XL,1
+2024-05-10,Auto,9
+2024-05-10,Bike,3
+2024-05-10,eBike,9
+2024-05-10,Go Mini,4
+2024-05-10,Go Sedan,2
+2024-05-10,Premier Sedan,9
+2024-05-11,Auto,8
+2024-05-11,Bike,5
+2024-05-11,eBike,5
+2024-05-11,Go Mini,5
+2024-05-11,Go Sedan,2
+2024-05-11,Premier Sedan,6
+2024-05-12,Auto,12
+2024-05-12,Bike,2
+2024-05-12,eBike,1
+2024-05-12,Go Mini,6
+2024-05-12,Go Sedan,7
+2024-05-12,Premier Sedan,3
+2024-05-13,Auto,4
+2024-05-13,Bike,2
+2024-05-13,eBike,4
+2024-05-13,Go Mini,6
+2024-05-13,Go Sedan,3
+2024-05-13,Premier Sedan,5
+2024-05-13,Uber XL,1
+2024-05-14,Auto,9
+2024-05-14,Bike,7
+2024-05-14,eBike,2
+2024-05-14,Go Mini,5
+2024-05-14,Go Sedan,7
+2024-05-14,Premier Sedan,5
+2024-05-14,Uber XL,2
+2024-05-15,Auto,8
+2024-05-15,Bike,5
+2024-05-15,eBike,1
+2024-05-15,Go Mini,5
+2024-05-15,Go Sedan,8
+2024-05-15,Premier Sedan,3
+2024-05-15,Uber XL,1
+2024-05-16,Auto,9
+2024-05-16,Bike,2
+2024-05-16,eBike,5
+2024-05-16,Go Mini,11
+2024-05-16,Go Sedan,6
+2024-05-17,Auto,11
+2024-05-17,Bike,3
+2024-05-17,eBike,2
+2024-05-17,Go Mini,2
+2024-05-17,Go Sedan,5
+2024-05-17,Premier Sedan,5
+2024-05-18,Auto,5
+2024-05-18,Bike,2
+2024-05-18,eBike,3
+2024-05-18,Go Mini,4
+2024-05-18,Go Sedan,1
+2024-05-18,Premier Sedan,1
+2024-05-18,Uber XL,1
+2024-05-19,Auto,7
+2024-05-19,Bike,5
+2024-05-19,eBike,2
+2024-05-19,Go Mini,5
+2024-05-19,Go Sedan,3
+2024-05-19,Premier Sedan,4
+2024-05-20,Auto,9
+2024-05-20,Bike,3
+2024-05-20,Go Mini,3
+2024-05-20,Go Sedan,7
+2024-05-20,Premier Sedan,5
+2024-05-20,Uber XL,1
+2024-05-21,Auto,9
+2024-05-21,Bike,5
+2024-05-21,eBike,2
+2024-05-21,Go Mini,6
+2024-05-21,Go Sedan,1
+2024-05-21,Premier Sedan,2
+2024-05-22,Auto,7
+2024-05-22,Bike,4
+2024-05-22,eBike,3
+2024-05-22,Go Mini,4
+2024-05-22,Go Sedan,6
+2024-05-22,Premier Sedan,1
+2024-05-22,Uber XL,1
+2024-05-23,Auto,9
+2024-05-23,Bike,3
+2024-05-23,eBike,2
+2024-05-23,Go Mini,3
+2024-05-23,Go Sedan,2
+2024-05-23,Premier Sedan,5
+2024-05-24,Auto,6
+2024-05-24,Bike,4
+2024-05-24,eBike,4
+2024-05-24,Go Mini,5
+2024-05-24,Go Sedan,4
+2024-05-24,Premier Sedan,3
+2024-05-24,Uber XL,1
+2024-05-25,Auto,11
+2024-05-25,Bike,3
+2024-05-25,eBike,1
+2024-05-25,Go Mini,4
+2024-05-25,Go Sedan,5
+2024-05-25,Premier Sedan,4
+2024-05-26,Auto,9
+2024-05-26,Bike,5
+2024-05-26,eBike,3
+2024-05-26,Go Mini,4
+2024-05-26,Go Sedan,7
+2024-05-26,Premier Sedan,2
+2024-05-26,Uber XL,1
+2024-05-27,Auto,9
+2024-05-27,Bike,3
+2024-05-27,eBike,3
+2024-05-27,Go Mini,8
+2024-05-27,Go Sedan,3
+2024-05-27,Premier Sedan,8
+2024-05-27,Uber XL,1
+2024-05-28,Auto,5
+2024-05-28,Bike,3
+2024-05-28,eBike,1
+2024-05-28,Go Mini,9
+2024-05-28,Go Sedan,5
+2024-05-28,Premier Sedan,2
+2024-05-28,Uber XL,2
+2024-05-29,Auto,11
+2024-05-29,Bike,3
+2024-05-29,eBike,2
+2024-05-29,Go Mini,4
+2024-05-29,Go Sedan,4
+2024-05-29,Premier Sedan,2
+2024-05-29,Uber XL,1
+2024-05-30,Auto,4
+2024-05-30,Bike,1
+2024-05-30,eBike,2
+2024-05-30,Go Mini,4
+2024-05-30,Go Sedan,4
+2024-05-30,Premier Sedan,7
+2024-05-31,Auto,8
+2024-05-31,Bike,5
+2024-05-31,eBike,2
+2024-05-31,Go Mini,7
+2024-05-31,Go Sedan,6
+2024-05-31,Premier Sedan,1
+2024-05-31,Uber XL,1
+2024-06-01,Auto,7
+2024-06-01,Bike,2
+2024-06-01,Go Mini,2
+2024-06-01,Go Sedan,7
+2024-06-01,Premier Sedan,3
+2024-06-01,Uber XL,1
+2024-06-02,Auto,5
+2024-06-02,Bike,6
+2024-06-02,eBike,2
+2024-06-02,Go Mini,5
+2024-06-02,Go Sedan,7
+2024-06-02,Premier Sedan,3
+2024-06-03,Auto,8
+2024-06-03,Bike,4
+2024-06-03,eBike,2
+2024-06-03,Go Mini,5
+2024-06-03,Go Sedan,1
+2024-06-03,Premier Sedan,3
+2024-06-04,Auto,10
+2024-06-04,Bike,3
+2024-06-04,eBike,2
+2024-06-04,Go Mini,7
+2024-06-04,Go Sedan,8
+2024-06-04,Premier Sedan,4
+2024-06-05,Auto,5
+2024-06-05,Bike,4
+2024-06-05,eBike,1
+2024-06-05,Go Mini,8
+2024-06-05,Go Sedan,5
+2024-06-05,Premier Sedan,5
+2024-06-06,Auto,10
+2024-06-06,Bike,6
+2024-06-06,eBike,2
+2024-06-06,Go Mini,3
+2024-06-06,Go Sedan,2
+2024-06-06,Premier Sedan,3
+2024-06-06,Uber XL,1
+2024-06-07,Auto,12
+2024-06-07,Bike,6
+2024-06-07,Go Mini,2
+2024-06-07,Go Sedan,1
+2024-06-07,Premier Sedan,3
+2024-06-07,Uber XL,2
+2024-06-08,Auto,12
+2024-06-08,Bike,11
+2024-06-08,eBike,1
+2024-06-08,Go Mini,3
+2024-06-08,Go Sedan,6
+2024-06-08,Premier Sedan,1
+2024-06-09,Auto,6
+2024-06-09,Bike,5
+2024-06-09,Go Mini,9
+2024-06-09,Go Sedan,3
+2024-06-09,Premier Sedan,1
+2024-06-10,Auto,4
+2024-06-10,Bike,3
+2024-06-10,eBike,3
+2024-06-10,Go Mini,4
+2024-06-10,Go Sedan,2
+2024-06-10,Premier Sedan,3
+2024-06-11,Auto,7
+2024-06-11,Bike,6
+2024-06-11,eBike,3
+2024-06-11,Go Mini,4
+2024-06-11,Go Sedan,4
+2024-06-11,Premier Sedan,1
+2024-06-12,Auto,7
+2024-06-12,Bike,2
+2024-06-12,eBike,3
+2024-06-12,Go Mini,4
+2024-06-12,Go Sedan,9
+2024-06-12,Premier Sedan,5
+2024-06-12,Uber XL,1
+2024-06-13,Auto,5
+2024-06-13,Bike,3
+2024-06-13,Go Mini,5
+2024-06-13,Go Sedan,6
+2024-06-13,Premier Sedan,4
+2024-06-13,Uber XL,1
+2024-06-14,Auto,10
+2024-06-14,Bike,7
+2024-06-14,eBike,3
+2024-06-14,Go Mini,3
+2024-06-14,Go Sedan,5
+2024-06-14,Premier Sedan,5
+2024-06-14,Uber XL,2
+2024-06-15,Auto,5
+2024-06-15,Bike,5
+2024-06-15,eBike,1
+2024-06-15,Go Mini,4
+2024-06-15,Go Sedan,8
+2024-06-15,Premier Sedan,4
+2024-06-15,Uber XL,1
+2024-06-16,Auto,11
+2024-06-16,Bike,4
+2024-06-16,eBike,4
+2024-06-16,Go Mini,2
+2024-06-16,Go Sedan,6
+2024-06-16,Premier Sedan,3
+2024-06-16,Uber XL,1
+2024-06-17,Auto,7
+2024-06-17,Bike,5
+2024-06-17,eBike,2
+2024-06-17,Go Mini,6
+2024-06-17,Go Sedan,8
+2024-06-17,Premier Sedan,3
+2024-06-18,Auto,7
+2024-06-18,Bike,5
+2024-06-18,eBike,2
+2024-06-18,Go Mini,2
+2024-06-18,Go Sedan,5
+2024-06-18,Premier Sedan,3
+2024-06-18,Uber XL,1
+2024-06-19,Auto,6
+2024-06-19,Bike,3
+2024-06-19,eBike,3
+2024-06-19,Go Mini,2
+2024-06-19,Go Sedan,5
+2024-06-19,Premier Sedan,2
+2024-06-20,Auto,7
+2024-06-20,Bike,5
+2024-06-20,eBike,4
+2024-06-20,Go Mini,6
+2024-06-20,Go Sedan,3
+2024-06-20,Premier Sedan,4
+2024-06-20,Uber XL,1
+2024-06-21,Auto,11
+2024-06-21,Bike,5
+2024-06-21,eBike,2
+2024-06-21,Go Mini,3
+2024-06-21,Go Sedan,7
+2024-06-21,Premier Sedan,6
+2024-06-22,Auto,7
+2024-06-22,Bike,7
+2024-06-22,eBike,3
+2024-06-22,Go Mini,2
+2024-06-22,Go Sedan,1
+2024-06-22,Premier Sedan,5
+2024-06-23,Auto,10
+2024-06-23,Bike,2
+2024-06-23,eBike,3
+2024-06-23,Go Mini,3
+2024-06-23,Go Sedan,4
+2024-06-23,Premier Sedan,3
+2024-06-24,Auto,3
+2024-06-24,Bike,4
+2024-06-24,Go Mini,9
+2024-06-24,Go Sedan,3
+2024-06-24,Uber XL,1
+2024-06-25,Auto,6
+2024-06-25,Bike,4
+2024-06-25,eBike,2
+2024-06-25,Go Mini,6
+2024-06-25,Go Sedan,3
+2024-06-25,Premier Sedan,6
+2024-06-25,Uber XL,1
+2024-06-26,Auto,14
+2024-06-26,Bike,2
+2024-06-26,eBike,5
+2024-06-26,Go Mini,4
+2024-06-26,Go Sedan,4
+2024-06-26,Premier Sedan,3
+2024-06-27,Auto,13
+2024-06-27,Bike,6
+2024-06-27,eBike,2
+2024-06-27,Go Mini,8
+2024-06-27,Go Sedan,3
+2024-06-27,Premier Sedan,2
+2024-06-28,Auto,7
+2024-06-28,Bike,4
+2024-06-28,eBike,1
+2024-06-28,Go Mini,3
+2024-06-28,Go Sedan,10
+2024-06-28,Premier Sedan,1
+2024-06-28,Uber XL,2
+2024-06-29,Auto,9
+2024-06-29,Bike,5
+2024-06-29,eBike,2
+2024-06-29,Go Mini,8
+2024-06-29,Go Sedan,6
+2024-06-29,Premier Sedan,2
+2024-06-30,Auto,7
+2024-06-30,Bike,3
+2024-06-30,Go Mini,7
+2024-06-30,Go Sedan,4
+2024-06-30,Premier Sedan,3
+2024-06-30,Uber XL,1
+2024-07-01,Auto,6
+2024-07-01,Bike,4
+2024-07-01,eBike,5
+2024-07-01,Go Mini,6
+2024-07-01,Go Sedan,7
+2024-07-01,Premier Sedan,1
+2024-07-01,Uber XL,1
+2024-07-02,Auto,4
+2024-07-02,Bike,5
+2024-07-02,eBike,1
+2024-07-02,Go Mini,6
+2024-07-02,Go Sedan,1
+2024-07-02,Premier Sedan,3
+2024-07-02,Uber XL,1
+2024-07-03,Auto,7
+2024-07-03,Bike,5
+2024-07-03,eBike,1
+2024-07-03,Go Mini,14
+2024-07-03,Go Sedan,10
+2024-07-03,Premier Sedan,2
+2024-07-03,Uber XL,1
+2024-07-04,Auto,8
+2024-07-04,Bike,5
+2024-07-04,eBike,1
+2024-07-04,Go Mini,6
+2024-07-04,Go Sedan,4
+2024-07-04,Premier Sedan,2
+2024-07-05,Auto,9
+2024-07-05,Bike,3
+2024-07-05,eBike,2
+2024-07-05,Go Mini,4
+2024-07-05,Go Sedan,5
+2024-07-05,Premier Sedan,4
+2024-07-06,Auto,11
+2024-07-06,Bike,3
+2024-07-06,eBike,2
+2024-07-06,Go Mini,4
+2024-07-06,Go Sedan,3
+2024-07-06,Premier Sedan,2
+2024-07-07,Auto,5
+2024-07-07,Bike,4
+2024-07-07,eBike,3
+2024-07-07,Go Mini,8
+2024-07-07,Go Sedan,7
+2024-07-07,Premier Sedan,4
+2024-07-07,Uber XL,1
+2024-07-08,Auto,7
+2024-07-08,Bike,3
+2024-07-08,eBike,1
+2024-07-08,Go Mini,4
+2024-07-08,Go Sedan,3
+2024-07-08,Premier Sedan,4
+2024-07-09,Auto,8
+2024-07-09,Bike,5
+2024-07-09,eBike,2
+2024-07-09,Go Mini,8
+2024-07-09,Go Sedan,6
+2024-07-09,Premier Sedan,2
+2024-07-10,Auto,16
+2024-07-10,Bike,5
+2024-07-10,eBike,1
+2024-07-10,Go Mini,2
+2024-07-10,Go Sedan,7
+2024-07-10,Premier Sedan,1
+2024-07-10,Uber XL,2
+2024-07-11,Auto,8
+2024-07-11,Bike,4
+2024-07-11,eBike,2
+2024-07-11,Go Mini,4
+2024-07-11,Go Sedan,3
+2024-07-11,Premier Sedan,3
+2024-07-11,Uber XL,1
+2024-07-12,Auto,9
+2024-07-12,Bike,6
+2024-07-12,eBike,4
+2024-07-12,Go Mini,6
+2024-07-12,Go Sedan,6
+2024-07-12,Premier Sedan,3
+2024-07-12,Uber XL,1
+2024-07-13,Auto,7
+2024-07-13,Bike,5
+2024-07-13,eBike,5
+2024-07-13,Go Mini,3
+2024-07-13,Go Sedan,8
+2024-07-14,Auto,4
+2024-07-14,Bike,3
+2024-07-14,eBike,1
+2024-07-14,Go Mini,8
+2024-07-14,Go Sedan,4
+2024-07-14,Premier Sedan,4
+2024-07-15,Auto,8
+2024-07-15,Bike,7
+2024-07-15,eBike,2
+2024-07-15,Go Mini,3
+2024-07-15,Go Sedan,2
+2024-07-15,Premier Sedan,6
+2024-07-15,Uber XL,1
+2024-07-16,Auto,6
+2024-07-16,Bike,6
+2024-07-16,eBike,2
+2024-07-16,Go Mini,4
+2024-07-16,Go Sedan,1
+2024-07-16,Premier Sedan,2
+2024-07-17,Auto,13
+2024-07-17,Bike,1
+2024-07-17,Go Mini,5
+2024-07-17,Go Sedan,4
+2024-07-17,Premier Sedan,5
+2024-07-17,Uber XL,1
+2024-07-18,Auto,5
+2024-07-18,Bike,5
+2024-07-18,eBike,1
+2024-07-18,Go Mini,7
+2024-07-18,Go Sedan,12
+2024-07-18,Premier Sedan,4
+2024-07-18,Uber XL,2
+2024-07-19,Auto,6
+2024-07-19,Bike,2
+2024-07-19,Go Mini,6
+2024-07-19,Go Sedan,2
+2024-07-19,Premier Sedan,6
+2024-07-19,Uber XL,1
+2024-07-20,Auto,6
+2024-07-20,Bike,6
+2024-07-20,eBike,2
+2024-07-20,Go Mini,4
+2024-07-20,Go Sedan,3
+2024-07-20,Premier Sedan,2
+2024-07-20,Uber XL,1
+2024-07-21,Auto,5
+2024-07-21,Bike,5
+2024-07-21,eBike,1
+2024-07-21,Go Mini,7
+2024-07-21,Go Sedan,5
+2024-07-21,Premier Sedan,2
+2024-07-22,Auto,8
+2024-07-22,eBike,2
+2024-07-22,Go Mini,8
+2024-07-22,Go Sedan,5
+2024-07-22,Premier Sedan,3
+2024-07-22,Uber XL,1
+2024-07-23,Auto,8
+2024-07-23,Bike,7
+2024-07-23,eBike,2
+2024-07-23,Go Mini,6
+2024-07-23,Go Sedan,5
+2024-07-23,Premier Sedan,5
+2024-07-23,Uber XL,2
+2024-07-24,Auto,6
+2024-07-24,Bike,4
+2024-07-24,eBike,3
+2024-07-24,Go Mini,8
+2024-07-24,Go Sedan,6
+2024-07-24,Premier Sedan,7
+2024-07-24,Uber XL,1
+2024-07-25,Auto,5
+2024-07-25,Bike,2
+2024-07-25,eBike,1
+2024-07-25,Go Mini,7
+2024-07-25,Go Sedan,9
+2024-07-25,Premier Sedan,1
+2024-07-26,Auto,9
+2024-07-26,Bike,3
+2024-07-26,eBike,3
+2024-07-26,Go Mini,4
+2024-07-26,Go Sedan,9
+2024-07-26,Premier Sedan,2
+2024-07-27,Auto,4
+2024-07-27,Bike,8
+2024-07-27,eBike,2
+2024-07-27,Go Mini,7
+2024-07-27,Go Sedan,4
+2024-07-27,Premier Sedan,2
+2024-07-27,Uber XL,1
+2024-07-28,Auto,4
+2024-07-28,Bike,2
+2024-07-28,eBike,1
+2024-07-28,Go Mini,5
+2024-07-28,Go Sedan,3
+2024-07-28,Premier Sedan,4
+2024-07-29,Auto,8
+2024-07-29,Bike,6
+2024-07-29,Go Mini,6
+2024-07-29,Go Sedan,4
+2024-07-29,Premier Sedan,5
+2024-07-30,Auto,5
+2024-07-30,Bike,4
+2024-07-30,Go Mini,10
+2024-07-30,Go Sedan,5
+2024-07-30,Premier Sedan,1
+2024-07-31,Auto,3
+2024-07-31,Bike,2
+2024-07-31,Go Mini,7
+2024-07-31,Go Sedan,5
+2024-07-31,Premier Sedan,2
+2024-08-01,Auto,1
+2024-08-01,Bike,7
+2024-08-01,eBike,2
+2024-08-01,Go Mini,5
+2024-08-01,Go Sedan,7
+2024-08-01,Premier Sedan,2
+2024-08-02,Auto,10
+2024-08-02,Bike,2
+2024-08-02,eBike,1
+2024-08-02,Go Mini,3
+2024-08-02,Go Sedan,4
+2024-08-02,Premier Sedan,5
+2024-08-02,Uber XL,2
+2024-08-03,Auto,7
+2024-08-03,Bike,3
+2024-08-03,eBike,1
+2024-08-03,Go Mini,5
+2024-08-03,Go Sedan,4
+2024-08-03,Premier Sedan,2
+2024-08-04,Auto,3
+2024-08-04,Bike,3
+2024-08-04,eBike,6
+2024-08-04,Go Mini,4
+2024-08-04,Go Sedan,2
+2024-08-04,Premier Sedan,3
+2024-08-04,Uber XL,2
+2024-08-05,Auto,2
+2024-08-05,Bike,2
+2024-08-05,eBike,2
+2024-08-05,Go Mini,12
+2024-08-05,Go Sedan,4
+2024-08-05,Premier Sedan,4
+2024-08-05,Uber XL,1
+2024-08-06,Auto,8
+2024-08-06,Bike,1
+2024-08-06,Go Mini,7
+2024-08-06,Go Sedan,7
+2024-08-06,Premier Sedan,5
+2024-08-06,Uber XL,2
+2024-08-07,Auto,8
+2024-08-07,Bike,5
+2024-08-07,eBike,5
+2024-08-07,Go Mini,10
+2024-08-07,Go Sedan,5
+2024-08-07,Premier Sedan,4
+2024-08-07,Uber XL,1
+2024-08-08,Auto,6
+2024-08-08,Bike,8
+2024-08-08,eBike,3
+2024-08-08,Go Mini,5
+2024-08-08,Go Sedan,8
+2024-08-08,Premier Sedan,1
+2024-08-09,Auto,6
+2024-08-09,Bike,4
+2024-08-09,eBike,4
+2024-08-09,Go Mini,8
+2024-08-09,Go Sedan,8
+2024-08-09,Premier Sedan,4
+2024-08-09,Uber XL,1
+2024-08-10,Auto,4
+2024-08-10,Bike,4
+2024-08-10,Go Mini,2
+2024-08-10,Go Sedan,3
+2024-08-10,Premier Sedan,6
+2024-08-11,Auto,10
+2024-08-11,Bike,2
+2024-08-11,eBike,2
+2024-08-11,Go Mini,5
+2024-08-11,Go Sedan,5
+2024-08-11,Premier Sedan,3
+2024-08-11,Uber XL,1
+2024-08-12,Auto,7
+2024-08-12,Bike,2
+2024-08-12,eBike,1
+2024-08-12,Go Mini,4
+2024-08-12,Go Sedan,11
+2024-08-12,Premier Sedan,1
+2024-08-13,Auto,5
+2024-08-13,Bike,3
+2024-08-13,eBike,1
+2024-08-13,Go Mini,5
+2024-08-13,Go Sedan,4
+2024-08-13,Premier Sedan,4
+2024-08-13,Uber XL,1
+2024-08-14,Auto,11
+2024-08-14,Bike,3
+2024-08-14,eBike,1
+2024-08-14,Go Mini,7
+2024-08-14,Go Sedan,10
+2024-08-14,Premier Sedan,5
+2024-08-14,Uber XL,1
+2024-08-15,Auto,12
+2024-08-15,Bike,5
+2024-08-15,eBike,3
+2024-08-15,Go Mini,2
+2024-08-15,Go Sedan,4
+2024-08-15,Premier Sedan,1
+2024-08-16,Auto,7
+2024-08-16,Bike,6
+2024-08-16,eBike,1
+2024-08-16,Go Mini,4
+2024-08-16,Go Sedan,3
+2024-08-16,Premier Sedan,3
+2024-08-16,Uber XL,2
+2024-08-17,Auto,10
+2024-08-17,Bike,5
+2024-08-17,eBike,4
+2024-08-17,Go Mini,4
+2024-08-17,Go Sedan,8
+2024-08-17,Premier Sedan,4
+2024-08-17,Uber XL,2
+2024-08-18,Auto,4
+2024-08-18,Bike,4
+2024-08-18,eBike,4
+2024-08-18,Go Mini,3
+2024-08-18,Go Sedan,7
+2024-08-18,Premier Sedan,5
+2024-08-18,Uber XL,1
+2024-08-19,Auto,2
+2024-08-19,Bike,4
+2024-08-19,eBike,2
+2024-08-19,Go Mini,4
+2024-08-19,Go Sedan,3
+2024-08-19,Premier Sedan,2
+2024-08-20,Auto,8
+2024-08-20,Bike,1
+2024-08-20,eBike,3
+2024-08-20,Go Mini,4
+2024-08-20,Go Sedan,3
+2024-08-20,Premier Sedan,3
+2024-08-20,Uber XL,2
+2024-08-21,Auto,4
+2024-08-21,Bike,2
+2024-08-21,eBike,3
+2024-08-21,Go Mini,4
+2024-08-21,Go Sedan,4
+2024-08-21,Premier Sedan,3
+2024-08-22,Auto,5
+2024-08-22,Bike,5
+2024-08-22,eBike,4
+2024-08-22,Go Mini,9
+2024-08-22,Go Sedan,4
+2024-08-22,Premier Sedan,1
+2024-08-22,Uber XL,1
+2024-08-23,Auto,9
+2024-08-23,Bike,6
+2024-08-23,eBike,1
+2024-08-23,Go Mini,6
+2024-08-23,Go Sedan,6
+2024-08-23,Premier Sedan,3
+2024-08-23,Uber XL,1
+2024-08-24,Auto,13
+2024-08-24,Bike,4
+2024-08-24,eBike,1
+2024-08-24,Go Mini,3
+2024-08-24,Go Sedan,9
+2024-08-24,Premier Sedan,3
+2024-08-24,Uber XL,2
+2024-08-25,Auto,3
+2024-08-25,Bike,5
+2024-08-25,eBike,1
+2024-08-25,Go Mini,7
+2024-08-25,Go Sedan,2
+2024-08-25,Premier Sedan,3
+2024-08-26,Auto,9
+2024-08-26,Bike,1
+2024-08-26,eBike,2
+2024-08-26,Go Mini,6
+2024-08-26,Go Sedan,4
+2024-08-26,Premier Sedan,4
+2024-08-26,Uber XL,1
+2024-08-27,Auto,4
+2024-08-27,eBike,2
+2024-08-27,Go Mini,6
+2024-08-27,Go Sedan,5
+2024-08-27,Premier Sedan,4
+2024-08-28,Auto,5
+2024-08-28,Bike,6
+2024-08-28,eBike,3
+2024-08-28,Go Mini,3
+2024-08-28,Go Sedan,3
+2024-08-28,Uber XL,3
+2024-08-29,Auto,8
+2024-08-29,Bike,6
+2024-08-29,Go Mini,6
+2024-08-29,Go Sedan,5
+2024-08-29,Premier Sedan,1
+2024-08-30,Auto,6
+2024-08-30,Bike,7
+2024-08-30,eBike,5
+2024-08-30,Go Mini,4
+2024-08-30,Go Sedan,6
+2024-08-30,Premier Sedan,5
+2024-08-30,Uber XL,2
+2024-08-31,Auto,5
+2024-08-31,Bike,4
+2024-08-31,eBike,2
+2024-08-31,Go Mini,4
+2024-08-31,Go Sedan,4
+2024-08-31,Premier Sedan,5
+2024-09-01,Auto,8
+2024-09-01,Bike,5
+2024-09-01,eBike,1
+2024-09-01,Go Mini,7
+2024-09-01,Go Sedan,3
+2024-09-01,Premier Sedan,4
+2024-09-02,Auto,7
+2024-09-02,Bike,8
+2024-09-02,eBike,1
+2024-09-02,Go Mini,4
+2024-09-02,Go Sedan,4
+2024-09-02,Premier Sedan,4
+2024-09-02,Uber XL,1
+2024-09-03,Auto,6
+2024-09-03,Bike,4
+2024-09-03,eBike,1
+2024-09-03,Go Mini,7
+2024-09-03,Go Sedan,7
+2024-09-03,Premier Sedan,2
+2024-09-04,Auto,5
+2024-09-04,Bike,2
+2024-09-04,eBike,1
+2024-09-04,Go Mini,9
+2024-09-04,Go Sedan,8
+2024-09-04,Premier Sedan,5
+2024-09-05,Auto,4
+2024-09-05,Bike,5
+2024-09-05,eBike,1
+2024-09-05,Go Mini,6
+2024-09-05,Go Sedan,5
+2024-09-05,Premier Sedan,2
+2024-09-05,Uber XL,3
+2024-09-06,Auto,6
+2024-09-06,Bike,4
+2024-09-06,eBike,2
+2024-09-06,Go Mini,2
+2024-09-06,Go Sedan,8
+2024-09-06,Premier Sedan,2
+2024-09-06,Uber XL,1
+2024-09-07,Auto,7
+2024-09-07,Bike,2
+2024-09-07,eBike,1
+2024-09-07,Go Mini,5
+2024-09-07,Go Sedan,10
+2024-09-07,Premier Sedan,3
+2024-09-08,Auto,11
+2024-09-08,Bike,2
+2024-09-08,Go Mini,5
+2024-09-08,Go Sedan,6
+2024-09-08,Premier Sedan,1
+2024-09-09,Auto,12
+2024-09-09,Bike,7
+2024-09-09,eBike,5
+2024-09-09,Go Mini,2
+2024-09-09,Go Sedan,2
+2024-09-09,Premier Sedan,2
+2024-09-09,Uber XL,1
+2024-09-10,Auto,8
+2024-09-10,Bike,2
+2024-09-10,eBike,3
+2024-09-10,Go Mini,3
+2024-09-10,Go Sedan,7
+2024-09-10,Premier Sedan,4
+2024-09-10,Uber XL,2
+2024-09-11,Auto,9
+2024-09-11,Bike,5
+2024-09-11,eBike,3
+2024-09-11,Go Mini,7
+2024-09-11,Go Sedan,4
+2024-09-11,Premier Sedan,2
+2024-09-12,Auto,9
+2024-09-12,Bike,2
+2024-09-12,eBike,2
+2024-09-12,Go Mini,8
+2024-09-12,Go Sedan,4
+2024-09-12,Premier Sedan,4
+2024-09-13,Auto,6
+2024-09-13,Bike,3
+2024-09-13,eBike,3
+2024-09-13,Go Mini,6
+2024-09-13,Go Sedan,9
+2024-09-13,Premier Sedan,2
+2024-09-14,Auto,7
+2024-09-14,Bike,9
+2024-09-14,eBike,1
+2024-09-14,Go Mini,7
+2024-09-14,Go Sedan,4
+2024-09-14,Premier Sedan,2
+2024-09-14,Uber XL,2
+2024-09-15,Auto,6
+2024-09-15,Bike,9
+2024-09-15,eBike,3
+2024-09-15,Go Mini,10
+2024-09-15,Go Sedan,5
+2024-09-15,Premier Sedan,2
+2024-09-16,Auto,8
+2024-09-16,Bike,5
+2024-09-16,Go Mini,7
+2024-09-16,Go Sedan,3
+2024-09-16,Premier Sedan,5
+2024-09-17,Auto,7
+2024-09-17,Bike,5
+2024-09-17,Go Mini,4
+2024-09-17,Go Sedan,3
+2024-09-17,Premier Sedan,7
+2024-09-17,Uber XL,1
+2024-09-18,Auto,5
+2024-09-18,Bike,9
+2024-09-18,eBike,1
+2024-09-18,Go Mini,9
+2024-09-18,Go Sedan,5
+2024-09-18,Premier Sedan,2
+2024-09-19,Auto,7
+2024-09-19,Bike,6
+2024-09-19,eBike,2
+2024-09-19,Go Mini,3
+2024-09-19,Go Sedan,6
+2024-09-19,Premier Sedan,6
+2024-09-20,Auto,7
+2024-09-20,Bike,4
+2024-09-20,eBike,2
+2024-09-20,Go Mini,5
+2024-09-20,Go Sedan,2
+2024-09-20,Premier Sedan,2
+2024-09-20,Uber XL,1
+2024-09-21,Auto,6
+2024-09-21,Bike,3
+2024-09-21,eBike,2
+2024-09-21,Go Mini,6
+2024-09-21,Go Sedan,5
+2024-09-21,Premier Sedan,7
+2024-09-22,Auto,4
+2024-09-22,Bike,4
+2024-09-22,eBike,1
+2024-09-22,Go Mini,5
+2024-09-22,Go Sedan,3
+2024-09-22,Premier Sedan,2
+2024-09-23,Auto,4
+2024-09-23,Bike,3
+2024-09-23,Go Mini,3
+2024-09-23,Go Sedan,4
+2024-09-23,Premier Sedan,5
+2024-09-24,Auto,2
+2024-09-24,Bike,2
+2024-09-24,eBike,1
+2024-09-24,Go Mini,5
+2024-09-24,Go Sedan,8
+2024-09-24,Premier Sedan,3
+2024-09-24,Uber XL,1
+2024-09-25,Auto,7
+2024-09-25,Bike,8
+2024-09-25,eBike,4
+2024-09-25,Go Mini,7
+2024-09-25,Go Sedan,5
+2024-09-25,Uber XL,1
+2024-09-26,Auto,8
+2024-09-26,Bike,3
+2024-09-26,eBike,2
+2024-09-26,Go Mini,2
+2024-09-26,Go Sedan,4
+2024-09-26,Uber XL,1
+2024-09-27,Auto,7
+2024-09-27,Bike,1
+2024-09-27,eBike,3
+2024-09-27,Go Mini,4
+2024-09-27,Go Sedan,6
+2024-09-27,Premier Sedan,4
+2024-09-27,Uber XL,1
+2024-09-28,Auto,4
+2024-09-28,Bike,3
+2024-09-28,Go Mini,5
+2024-09-28,Go Sedan,6
+2024-09-28,Premier Sedan,6
+2024-09-28,Uber XL,1
+2024-09-29,Auto,7
+2024-09-29,Bike,7
+2024-09-29,eBike,1
+2024-09-29,Go Mini,5
+2024-09-29,Go Sedan,4
+2024-09-29,Premier Sedan,5
+2024-09-29,Uber XL,1
+2024-09-30,Auto,9
+2024-09-30,Bike,2
+2024-09-30,eBike,2
+2024-09-30,Go Mini,6
+2024-09-30,Go Sedan,3
+2024-09-30,Premier Sedan,1
+2024-10-01,Auto,1
+2024-10-01,Bike,3
+2024-10-01,Go Mini,6
+2024-10-01,Go Sedan,5
+2024-10-01,Premier Sedan,4
+2024-10-02,Auto,7
+2024-10-02,Bike,4
+2024-10-02,eBike,3
+2024-10-02,Go Mini,7
+2024-10-02,Go Sedan,6
+2024-10-02,Premier Sedan,3
+2024-10-03,Auto,3
+2024-10-03,eBike,1
+2024-10-03,Go Mini,2
+2024-10-03,Go Sedan,6
+2024-10-03,Premier Sedan,4
+2024-10-03,Uber XL,1
+2024-10-04,Auto,3
+2024-10-04,eBike,3
+2024-10-04,Go Mini,6
+2024-10-04,Go Sedan,1
+2024-10-04,Premier Sedan,1
+2024-10-04,Uber XL,1
+2024-10-05,Auto,8
+2024-10-05,Bike,6
+2024-10-05,eBike,1
+2024-10-05,Go Mini,8
+2024-10-05,Go Sedan,4
+2024-10-05,Premier Sedan,3
+2024-10-06,Auto,9
+2024-10-06,Bike,7
+2024-10-06,eBike,2
+2024-10-06,Go Mini,7
+2024-10-06,Go Sedan,5
+2024-10-06,Premier Sedan,5
+2024-10-07,Auto,5
+2024-10-07,Bike,3
+2024-10-07,eBike,4
+2024-10-07,Go Mini,7
+2024-10-07,Go Sedan,3
+2024-10-07,Premier Sedan,6
+2024-10-08,Auto,8
+2024-10-08,Bike,2
+2024-10-08,eBike,1
+2024-10-08,Go Mini,1
+2024-10-08,Go Sedan,10
+2024-10-08,Premier Sedan,5
+2024-10-08,Uber XL,1
+2024-10-09,Auto,8
+2024-10-09,Bike,5
+2024-10-09,eBike,2
+2024-10-09,Go Mini,4
+2024-10-09,Go Sedan,7
+2024-10-09,Premier Sedan,3
+2024-10-09,Uber XL,1
+2024-10-10,Auto,7
+2024-10-10,Bike,4
+2024-10-10,Go Mini,11
+2024-10-10,Go Sedan,4
+2024-10-10,Premier Sedan,3
+2024-10-11,Auto,5
+2024-10-11,Bike,5
+2024-10-11,Go Mini,6
+2024-10-11,Go Sedan,4
+2024-10-11,Premier Sedan,2
+2024-10-11,Uber XL,1
+2024-10-12,Auto,8
+2024-10-12,Bike,2
+2024-10-12,eBike,2
+2024-10-12,Go Mini,8
+2024-10-12,Go Sedan,8
+2024-10-12,Premier Sedan,4
+2024-10-13,Auto,12
+2024-10-13,Bike,3
+2024-10-13,eBike,2
+2024-10-13,Go Mini,2
+2024-10-13,Go Sedan,4
+2024-10-13,Premier Sedan,6
+2024-10-13,Uber XL,1
+2024-10-14,Auto,6
+2024-10-14,Bike,2
+2024-10-14,Go Mini,1
+2024-10-14,Go Sedan,4
+2024-10-14,Premier Sedan,3
+2024-10-14,Uber XL,1
+2024-10-15,Auto,5
+2024-10-15,Bike,3
+2024-10-15,eBike,2
+2024-10-15,Go Mini,6
+2024-10-15,Go Sedan,7
+2024-10-15,Premier Sedan,6
+2024-10-15,Uber XL,2
+2024-10-16,Auto,10
+2024-10-16,Bike,5
+2024-10-16,eBike,3
+2024-10-16,Go Mini,3
+2024-10-16,Go Sedan,8
+2024-10-16,Premier Sedan,2
+2024-10-16,Uber XL,1
+2024-10-17,Auto,9
+2024-10-17,Bike,5
+2024-10-17,eBike,2
+2024-10-17,Go Mini,2
+2024-10-17,Go Sedan,5
+2024-10-17,Premier Sedan,4
+2024-10-17,Uber XL,1
+2024-10-18,Auto,7
+2024-10-18,Bike,3
+2024-10-18,eBike,2
+2024-10-18,Go Mini,3
+2024-10-18,Go Sedan,5
+2024-10-18,Premier Sedan,2
+2024-10-18,Uber XL,2
+2024-10-19,Auto,2
+2024-10-19,Bike,4
+2024-10-19,eBike,4
+2024-10-19,Go Mini,7
+2024-10-19,Go Sedan,3
+2024-10-19,Premier Sedan,1
+2024-10-19,Uber XL,1
+2024-10-20,Auto,8
+2024-10-20,Bike,4
+2024-10-20,eBike,2
+2024-10-20,Go Mini,8
+2024-10-20,Go Sedan,4
+2024-10-20,Premier Sedan,3
+2024-10-20,Uber XL,1
+2024-10-21,Auto,9
+2024-10-21,Bike,3
+2024-10-21,eBike,1
+2024-10-21,Go Mini,9
+2024-10-21,Go Sedan,3
+2024-10-21,Premier Sedan,6
+2024-10-22,Auto,6
+2024-10-22,Bike,2
+2024-10-22,eBike,4
+2024-10-22,Go Mini,2
+2024-10-22,Go Sedan,8
+2024-10-22,Premier Sedan,6
+2024-10-22,Uber XL,1
+2024-10-23,Auto,8
+2024-10-23,Bike,5
+2024-10-23,Go Mini,7
+2024-10-23,Go Sedan,3
+2024-10-23,Premier Sedan,4
+2024-10-23,Uber XL,2
+2024-10-24,Auto,7
+2024-10-24,Bike,3
+2024-10-24,Go Mini,7
+2024-10-24,Go Sedan,7
+2024-10-24,Premier Sedan,1
+2024-10-25,Auto,5
+2024-10-25,Bike,5
+2024-10-25,eBike,2
+2024-10-25,Go Mini,2
+2024-10-25,Go Sedan,3
+2024-10-25,Premier Sedan,6
+2024-10-26,Auto,5
+2024-10-26,Bike,2
+2024-10-26,eBike,2
+2024-10-26,Go Mini,9
+2024-10-26,Go Sedan,7
+2024-10-26,Premier Sedan,2
+2024-10-26,Uber XL,3
+2024-10-27,Auto,4
+2024-10-27,Bike,4
+2024-10-27,eBike,4
+2024-10-27,Go Mini,2
+2024-10-27,Go Sedan,3
+2024-10-27,Premier Sedan,2
+2024-10-28,Auto,10
+2024-10-28,Bike,4
+2024-10-28,eBike,3
+2024-10-28,Go Mini,3
+2024-10-28,Go Sedan,3
+2024-10-28,Premier Sedan,5
+2024-10-29,Auto,10
+2024-10-29,Bike,3
+2024-10-29,eBike,4
+2024-10-29,Go Mini,7
+2024-10-29,Go Sedan,7
+2024-10-29,Premier Sedan,4
+2024-10-29,Uber XL,1
+2024-10-30,Auto,11
+2024-10-30,Bike,6
+2024-10-30,eBike,4
+2024-10-30,Go Mini,5
+2024-10-30,Go Sedan,6
+2024-10-30,Premier Sedan,5
+2024-10-30,Uber XL,1
+2024-10-31,Auto,9
+2024-10-31,Bike,2
+2024-10-31,eBike,3
+2024-10-31,Go Mini,7
+2024-10-31,Go Sedan,4
+2024-10-31,Premier Sedan,1
+2024-11-01,Auto,10
+2024-11-01,Bike,3
+2024-11-01,eBike,1
+2024-11-01,Go Mini,5
+2024-11-01,Go Sedan,5
+2024-11-01,Premier Sedan,6
+2024-11-01,Uber XL,1
+2024-11-02,Auto,10
+2024-11-02,Bike,2
+2024-11-02,eBike,1
+2024-11-02,Go Mini,5
+2024-11-02,Go Sedan,5
+2024-11-02,Premier Sedan,6
+2024-11-02,Uber XL,4
+2024-11-03,Auto,3
+2024-11-03,Bike,5
+2024-11-03,eBike,2
+2024-11-03,Go Mini,9
+2024-11-03,Go Sedan,5
+2024-11-03,Premier Sedan,2
+2024-11-03,Uber XL,1
+2024-11-04,Auto,9
+2024-11-04,Bike,4
+2024-11-04,eBike,6
+2024-11-04,Go Mini,4
+2024-11-04,Go Sedan,7
+2024-11-04,Premier Sedan,2
+2024-11-04,Uber XL,1
+2024-11-05,Auto,10
+2024-11-05,Bike,2
+2024-11-05,Go Mini,9
+2024-11-05,Go Sedan,6
+2024-11-05,Premier Sedan,3
+2024-11-06,Auto,3
+2024-11-06,Bike,3
+2024-11-06,eBike,2
+2024-11-06,Go Mini,9
+2024-11-06,Go Sedan,5
+2024-11-07,Auto,8
+2024-11-07,Bike,4
+2024-11-07,eBike,2
+2024-11-07,Go Mini,9
+2024-11-07,Go Sedan,6
+2024-11-07,Premier Sedan,3
+2024-11-08,Auto,11
+2024-11-08,Bike,3
+2024-11-08,eBike,3
+2024-11-08,Go Mini,6
+2024-11-08,Go Sedan,5
+2024-11-08,Premier Sedan,1
+2024-11-08,Uber XL,1
+2024-11-09,Auto,4
+2024-11-09,Bike,4
+2024-11-09,eBike,1
+2024-11-09,Go Mini,5
+2024-11-09,Go Sedan,1
+2024-11-09,Premier Sedan,4
+2024-11-09,Uber XL,2
+2024-11-10,Auto,7
+2024-11-10,Bike,5
+2024-11-10,eBike,2
+2024-11-10,Go Mini,2
+2024-11-10,Go Sedan,1
+2024-11-10,Premier Sedan,4
+2024-11-10,Uber XL,1
+2024-11-11,Auto,11
+2024-11-11,Bike,3
+2024-11-11,eBike,2
+2024-11-11,Go Mini,1
+2024-11-11,Go Sedan,3
+2024-11-11,Uber XL,1
+2024-11-12,Auto,6
+2024-11-12,Bike,2
+2024-11-12,Go Mini,2
+2024-11-12,Go Sedan,4
+2024-11-12,Premier Sedan,2
+2024-11-12,Uber XL,1
+2024-11-13,Auto,8
+2024-11-13,Bike,2
+2024-11-13,eBike,1
+2024-11-13,Go Mini,6
+2024-11-13,Go Sedan,6
+2024-11-13,Premier Sedan,3
+2024-11-13,Uber XL,2
+2024-11-14,Auto,3
+2024-11-14,Bike,7
+2024-11-14,eBike,2
+2024-11-14,Go Mini,5
+2024-11-14,Go Sedan,2
+2024-11-14,Premier Sedan,3
+2024-11-14,Uber XL,2
+2024-11-15,Auto,5
+2024-11-15,Bike,2
+2024-11-15,eBike,3
+2024-11-15,Go Mini,2
+2024-11-15,Go Sedan,5
+2024-11-15,Premier Sedan,2
+2024-11-15,Uber XL,1
+2024-11-16,Auto,6
+2024-11-16,Bike,3
+2024-11-16,eBike,2
+2024-11-16,Go Mini,4
+2024-11-16,Go Sedan,3
+2024-11-16,Premier Sedan,4
+2024-11-16,Uber XL,2
+2024-11-17,Auto,7
+2024-11-17,Bike,5
+2024-11-17,eBike,4
+2024-11-17,Go Mini,5
+2024-11-17,Go Sedan,4
+2024-11-17,Premier Sedan,4
+2024-11-17,Uber XL,1
+2024-11-18,Auto,4
+2024-11-18,Bike,4
+2024-11-18,eBike,2
+2024-11-18,Go Mini,7
+2024-11-18,Go Sedan,3
+2024-11-18,Premier Sedan,8
+2024-11-18,Uber XL,1
+2024-11-19,Auto,7
+2024-11-19,Bike,6
+2024-11-19,eBike,2
+2024-11-19,Go Mini,3
+2024-11-19,Go Sedan,8
+2024-11-19,Premier Sedan,3
+2024-11-19,Uber XL,1
+2024-11-20,Auto,10
+2024-11-20,Bike,4
+2024-11-20,eBike,2
+2024-11-20,Go Mini,6
+2024-11-20,Go Sedan,9
+2024-11-20,Premier Sedan,4
+2024-11-20,Uber XL,1
+2024-11-21,Auto,5
+2024-11-21,Bike,6
+2024-11-21,eBike,2
+2024-11-21,Go Mini,10
+2024-11-21,Go Sedan,3
+2024-11-21,Premier Sedan,1
+2024-11-22,Auto,6
+2024-11-22,Bike,5
+2024-11-22,eBike,4
+2024-11-22,Go Mini,4
+2024-11-22,Go Sedan,7
+2024-11-22,Premier Sedan,8
+2024-11-22,Uber XL,1
+2024-11-23,Auto,8
+2024-11-23,Bike,7
+2024-11-23,eBike,1
+2024-11-23,Go Mini,8
+2024-11-23,Go Sedan,5
+2024-11-23,Premier Sedan,2
+2024-11-24,Auto,4
+2024-11-24,Bike,6
+2024-11-24,eBike,3
+2024-11-24,Go Mini,6
+2024-11-24,Go Sedan,4
+2024-11-24,Premier Sedan,3
+2024-11-25,Auto,7
+2024-11-25,Bike,7
+2024-11-25,eBike,3
+2024-11-25,Go Mini,5
+2024-11-25,Go Sedan,4
+2024-11-25,Premier Sedan,1
+2024-11-25,Uber XL,1
+2024-11-26,Auto,5
+2024-11-26,Bike,6
+2024-11-26,eBike,3
+2024-11-26,Go Mini,3
+2024-11-26,Go Sedan,7
+2024-11-26,Premier Sedan,2
+2024-11-26,Uber XL,6
+2024-11-27,Auto,6
+2024-11-27,Bike,2
+2024-11-27,eBike,3
+2024-11-27,Go Mini,10
+2024-11-27,Go Sedan,3
+2024-11-27,Premier Sedan,6
+2024-11-27,Uber XL,1
+2024-11-28,Auto,6
+2024-11-28,Bike,2
+2024-11-28,eBike,5
+2024-11-28,Go Mini,13
+2024-11-28,Go Sedan,5
+2024-11-28,Premier Sedan,3
+2024-11-28,Uber XL,1
+2024-11-29,Auto,2
+2024-11-29,Bike,2
+2024-11-29,eBike,6
+2024-11-29,Go Mini,2
+2024-11-29,Go Sedan,5
+2024-11-29,Premier Sedan,4
+2024-11-30,Auto,9
+2024-11-30,Bike,1
+2024-11-30,Go Mini,6
+2024-11-30,Go Sedan,2
+2024-11-30,Premier Sedan,2
+2024-11-30,Uber XL,1
+2024-12-01,Auto,5
+2024-12-01,Bike,1
+2024-12-01,eBike,4
+2024-12-01,Go Mini,8
+2024-12-01,Go Sedan,3
+2024-12-01,Premier Sedan,3
+2024-12-02,Auto,8
+2024-12-02,Bike,2
+2024-12-02,eBike,4
+2024-12-02,Go Mini,7
+2024-12-02,Go Sedan,3
+2024-12-02,Premier Sedan,2
+2024-12-03,Auto,9
+2024-12-03,Bike,5
+2024-12-03,eBike,3
+2024-12-03,Go Mini,6
+2024-12-03,Go Sedan,3
+2024-12-03,Premier Sedan,3
+2024-12-04,Auto,5
+2024-12-04,Bike,4
+2024-12-04,eBike,3
+2024-12-04,Go Mini,8
+2024-12-04,Go Sedan,5
+2024-12-04,Premier Sedan,3
+2024-12-04,Uber XL,1
+2024-12-05,Auto,6
+2024-12-05,Bike,4
+2024-12-05,eBike,3
+2024-12-05,Go Mini,4
+2024-12-05,Go Sedan,6
+2024-12-05,Premier Sedan,3
+2024-12-05,Uber XL,2
+2024-12-06,Auto,3
+2024-12-06,Bike,2
+2024-12-06,eBike,1
+2024-12-06,Go Mini,5
+2024-12-06,Go Sedan,3
+2024-12-06,Premier Sedan,2
+2024-12-06,Uber XL,1
+2024-12-07,Auto,5
+2024-12-07,Bike,3
+2024-12-07,eBike,1
+2024-12-07,Go Mini,5
+2024-12-07,Go Sedan,7
+2024-12-07,Premier Sedan,4
+2024-12-08,Auto,3
+2024-12-08,Bike,4
+2024-12-08,Go Mini,9
+2024-12-08,Go Sedan,4
+2024-12-08,Premier Sedan,1
+2024-12-09,Auto,3
+2024-12-09,Bike,4
+2024-12-09,eBike,3
+2024-12-09,Go Mini,5
+2024-12-09,Go Sedan,4
+2024-12-09,Premier Sedan,8
+2024-12-09,Uber XL,2
+2024-12-10,Auto,11
+2024-12-10,Bike,4
+2024-12-10,eBike,1
+2024-12-10,Go Mini,6
+2024-12-10,Go Sedan,8
+2024-12-10,Premier Sedan,2
+2024-12-10,Uber XL,1
+2024-12-11,Auto,3
+2024-12-11,Bike,3
+2024-12-11,Go Mini,6
+2024-12-11,Go Sedan,4
+2024-12-11,Premier Sedan,1
+2024-12-12,Auto,7
+2024-12-12,Bike,3
+2024-12-12,eBike,1
+2024-12-12,Go Mini,8
+2024-12-12,Go Sedan,1
+2024-12-12,Premier Sedan,4
+2024-12-12,Uber XL,2
+2024-12-13,Auto,10
+2024-12-13,Bike,4
+2024-12-13,eBike,3
+2024-12-13,Go Mini,7
+2024-12-13,Go Sedan,4
+2024-12-13,Premier Sedan,4
+2024-12-14,Auto,13
+2024-12-14,Bike,6
+2024-12-14,eBike,6
+2024-12-14,Go Mini,7
+2024-12-14,Go Sedan,6
+2024-12-14,Premier Sedan,1
+2024-12-14,Uber XL,1
+2024-12-15,Auto,8
+2024-12-15,Bike,7
+2024-12-15,Go Mini,6
+2024-12-15,Go Sedan,9
+2024-12-15,Premier Sedan,4
+2024-12-16,Auto,5
+2024-12-16,Bike,6
+2024-12-16,eBike,1
+2024-12-16,Go Mini,9
+2024-12-16,Go Sedan,3
+2024-12-16,Premier Sedan,1
+2024-12-17,Auto,10
+2024-12-17,Bike,3
+2024-12-17,eBike,2
+2024-12-17,Go Mini,8
+2024-12-17,Go Sedan,7
+2024-12-17,Premier Sedan,7
+2024-12-17,Uber XL,1
+2024-12-18,Auto,13
+2024-12-18,Bike,6
+2024-12-18,Go Mini,7
+2024-12-18,Go Sedan,9
+2024-12-18,Premier Sedan,3
+2024-12-18,Uber XL,1
+2024-12-19,Auto,8
+2024-12-19,Bike,4
+2024-12-19,eBike,1
+2024-12-19,Go Mini,7
+2024-12-19,Go Sedan,8
+2024-12-19,Premier Sedan,4
+2024-12-20,Auto,12
+2024-12-20,Bike,1
+2024-12-20,eBike,1
+2024-12-20,Go Mini,3
+2024-12-20,Go Sedan,3
+2024-12-20,Premier Sedan,6
+2024-12-21,Auto,1
+2024-12-21,Bike,4
+2024-12-21,eBike,2
+2024-12-21,Go Mini,4
+2024-12-21,Go Sedan,7
+2024-12-21,Premier Sedan,5
+2024-12-21,Uber XL,1
+2024-12-22,Auto,11
+2024-12-22,Bike,1
+2024-12-22,eBike,3
+2024-12-22,Go Mini,8
+2024-12-22,Go Sedan,3
+2024-12-22,Premier Sedan,2
+2024-12-22,Uber XL,1
+2024-12-23,Auto,13
+2024-12-23,Bike,5
+2024-12-23,eBike,1
+2024-12-23,Go Mini,7
+2024-12-23,Go Sedan,2
+2024-12-23,Premier Sedan,3
+2024-12-24,Auto,1
+2024-12-24,Bike,4
+2024-12-24,Go Mini,3
+2024-12-24,Go Sedan,1
+2024-12-24,Premier Sedan,4
+2024-12-25,Auto,7
+2024-12-25,Bike,3
+2024-12-25,eBike,2
+2024-12-25,Go Mini,2
+2024-12-25,Go Sedan,7
+2024-12-25,Premier Sedan,4
+2024-12-26,Auto,7
+2024-12-26,Bike,5
+2024-12-26,eBike,2
+2024-12-26,Go Mini,1
+2024-12-26,Go Sedan,3
+2024-12-26,Uber XL,1
+2024-12-27,Auto,3
+2024-12-27,Bike,4
+2024-12-27,eBike,7
+2024-12-27,Go Mini,7
+2024-12-27,Go Sedan,3
+2024-12-27,Premier Sedan,7
+2024-12-27,Uber XL,3
+2024-12-28,Auto,6
+2024-12-28,Bike,1
+2024-12-28,eBike,3
+2024-12-28,Go Mini,2
+2024-12-28,Go Sedan,5
+2024-12-28,Premier Sedan,2
+2024-12-29,Auto,5
+2024-12-29,Bike,2
+2024-12-29,eBike,1
+2024-12-29,Go Mini,4
+2024-12-29,Go Sedan,6
+2024-12-29,Premier Sedan,3
+2024-12-30,Auto,5
+2024-12-30,Bike,9
+2024-12-30,eBike,1
+2024-12-30,Go Mini,8
+2024-12-30,Go Sedan,4
+2024-12-30,Premier Sedan,4
+2024-12-30,Uber XL,1

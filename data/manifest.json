@@ -1,0 +1,16 @@
+{
+  "label": "Agregat historis Data Warehouse LARAS (bukan data live)",
+  "period": "2024-01-01 hingga 2024-12-31",
+  "exported_at_utc": "2026-12-03T13:02:57.294242+00:00",
+  "source": "PostgreSQL: uas_bi_ncr, stasiun CPCB ITO Delhi",
+  "row_counts": {
+    "booking_daily.csv": 366,
+    "booking_reasons_daily.csv": 2376,
+    "booking_vehicles_daily.csv": 2312,
+    "pm25_daily.csv": 366
+  },
+  "total_booking": 10000,
+  "completed_booking": 6200,
+  "valid_pm25_days": 364,
+  "note": "Agregat berdasarkan tanggal; bukan data identitas pengguna atau riwayat individual."
+}
