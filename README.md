@@ -6,7 +6,7 @@ Dashboard Streamlit untuk eksplorasi deskriptif 10.000 booking perjalanan dan pe
 
 ## Sumber data online
 
-Folder `data/` berasal dari ekspor **agregat PostgreSQL Data Warehouse** `uas_bi_ncr` pada **3 Desember 2026**, bukan `booking_air_joined.csv` pratinjau lama. Berisi:
+Folder `data/` berasal dari ekspor **agregat PostgreSQL Data Warehouse** `uas_bi_ncr`, bukan `booking_air_joined.csv` pratinjau lama. Berisi:
 
 - `booking_daily.csv`: 366 tanggal, total 10.000 booking, 6.200 selesai.
 - `booking_reasons_daily.csv`: agregat alasan/status tidak selesai berdasarkan tanggal.
