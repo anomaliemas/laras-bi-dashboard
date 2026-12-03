@@ -1,4 +1,4 @@
-# LARAS — Analitik Booking & Kualitas Udara
+# LARAS - Analitik Booking & Kualitas Udara
 
 **LARAS** = **Layanan Analitik Reservasi dan Atmosfer — Studi Delhi NCR 2024**.
 
