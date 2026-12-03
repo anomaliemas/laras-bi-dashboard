@@ -1,6 +1,6 @@
 # LARAS - Analitik Booking & Kualitas Udara
 
-**LARAS** = **Layanan Analitik Reservasi dan Atmosfer — Studi Delhi NCR 2024**.
+**LARAS** = **Layanan Analitik Reservasi dan Atmosfer - Studi Delhi NCR 2024**.
 
 Dashboard Streamlit untuk eksplorasi deskriptif 10.000 booking perjalanan dan pengukuran PM2.5 dari stasiun CPCB ITO Delhi pada 2024. Proyek studi kasus akademik independen; **bukan layanan Uber resmi** dan bukan pemantauan kualitas udara real-time.
 
