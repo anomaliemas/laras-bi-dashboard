@@ -492,11 +492,11 @@ def warna_kendaraan(data: pd.DataFrame) -> dict[str, str]:
     return result
 
 
-def plot_style(fig, height=390, legend=True, unit_label: str = ""):
+def plot_style(fig, height=390, legend=True):
     """Consistent Plotly design: no tiny/clipped vertical axis titles.
 
-    The panel heading supplies the chart meaning; a horizontal unit tag (when
-    requested) supplies units. Axis ticks remain visible and high contrast.
+    The panel heading supplies chart meaning and units. Axis tick labels
+    remain visible and high contrast.
     """
     fig.update_layout(
         template="plotly_white",
@@ -504,14 +504,14 @@ def plot_style(fig, height=390, legend=True, unit_label: str = ""):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#FFFFFF",
         font=dict(family="Arial, sans-serif", color="#263F30", size=13),
-        margin=dict(l=54, r=24, t=65 if legend else 42, b=45),
+        margin=dict(l=48, r=22, t=48 if legend else 22, b=32),
         hovermode="x unified",
         hoverlabel=dict(bgcolor="#FFFFFF", font=dict(color="#254A3A", size=13)),
         legend=(dict(orientation="h", y=1.19, x=0, xanchor="left",
                      title_text="", font=dict(color="#355442", size=12))
                 if legend else dict(visible=False)),
         # Titles are deliberately not printed against the plot frame. Their
-        # information appears in panel_head and the unit label above the plot.
+        # information appears in panel_head and the hover tooltip.
         xaxis=dict(title_text=None, showgrid=False, showline=True,
                    linecolor="#DCE5DC", ticks="outside", ticklen=4,
                    tickcolor="#CADACB", tickfont=dict(size=12, color="#526858"),
@@ -519,12 +519,6 @@ def plot_style(fig, height=390, legend=True, unit_label: str = ""):
         yaxis=dict(title_text=None, gridcolor="#E8EEE8", zeroline=False,
                    tickfont=dict(size=12, color="#526858"), automargin=True),
     )
-    if unit_label:
-        fig.add_annotation(
-            x=0, y=1.09, xref="paper", yref="paper", text=unit_label,
-            showarrow=False, xanchor="left", yanchor="bottom",
-            font=dict(family="Arial, sans-serif", size=11, color="#436D4E"),
-        )
     return fig
 
 
@@ -922,6 +916,140 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary
   .stButton button:hover,.stDownloadButton button:hover,.ux-route-card:hover,.metric-visual:hover{transform:none!important}
 }
 
+
+/* ────────────────────────────────────────────────────────────────────
+   LARAS v5 · typography, dates, surfaces, unified method-card grid
+   A single final cascade, not an extra style block after the app.
+   ──────────────────────────────────────────────────────────────────── */
+:root{--laras-bg:#F2F5EF;--laras-ink:#203C2C;--laras-green:#254A3A;
+      --laras-muted:#486451;--laras-soft:#EDF4E9;--laras-line:#E4EBE0;
+      --laras-shadow:0 10px 28px rgba(31,68,42,.095)}
+
+/* Main navigation and action buttons always have legible text. */
+.stButton button[kind="primary"],.stDownloadButton button[kind="primary"],
+section[data-testid="stSidebar"] .stButton button[kind="primary"]{
+  background:var(--laras-green)!important;color:#fff!important;
+  border:0!important;box-shadow:0 6px 16px rgba(25,74,40,.15)!important}
+.stButton button[kind="primary"] *, .stDownloadButton button[kind="primary"] *,
+section[data-testid="stSidebar"] .stButton button[kind="primary"] *{
+  color:#fff!important;opacity:1!important}
+.stButton button[kind="primary"] svg, .stDownloadButton button[kind="primary"] svg,
+section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
+  fill:none!important;color:#fff!important}
+.stButton button:not([kind="primary"]) *, .stDownloadButton button:not([kind="primary"]) *{
+  color:var(--laras-green)!important;opacity:1!important}
+
+/* Use single soft surfaces; no double borders or black outlines. */
+[data-testid="stVerticalBlockBorderWrapper"]{
+  border:0!important;outline:0!important;border-radius:22px!important;
+  box-shadow:var(--laras-shadow)!important;background:#fff!important}
+[data-testid="stVerticalBlockBorderWrapper"]>div{
+  background:transparent!important;border:0!important;outline:0!important;
+  box-shadow:none!important}
+[data-testid="stVerticalBlockBorderWrapper"]::before,
+[data-testid="stVerticalBlockBorderWrapper"]::after{border:0!important}
+[data-testid="stExpander"]{border:0!important;outline:0!important;
+  box-shadow:0 6px 18px rgba(31,68,42,.065)!important;border-radius:16px!important}
+[data-testid="stExpander"] details,[data-testid="stExpander"] summary,
+[data-testid="stExpander"] > div{border:0!important;outline:0!important;box-shadow:none!important}
+[data-testid="stExpander"] summary{background:#fff!important;padding:11px 9px!important;color:var(--laras-green)!important}
+[data-testid="stExpander"] summary:hover{background:#F5F9F3!important}
+
+/* Period filter: one borderless, pale surface, comfortable vertical rhythm. */
+.st-key-filter_booking_panel,.st-key-filter_air_panel{
+  background:#fff!important;border:0!important;border-radius:22px!important;
+  padding:25px 28px 24px!important;margin:3px 0 24px!important;
+  box-shadow:var(--laras-shadow)!important}
+.st-key-filter_booking_panel [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-filter_air_panel [data-testid="stVerticalBlockBorderWrapper"]{
+  border:0!important;box-shadow:none!important}
+.st-key-filter_booking_panel .panel-heading,
+.st-key-filter_air_panel .panel-heading{margin:0 0 18px!important}
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stDateInput"] [data-baseweb="input"]>div,
+[data-testid="stDateInput"] input{
+  background:#F8FAF7!important;color:var(--laras-green)!important;
+  -webkit-text-fill-color:var(--laras-green)!important}
+[data-testid="stDateInput"] [data-baseweb="input"]>div{
+  border:1px solid #DDE8DB!important;box-shadow:none!important}
+[data-testid="stDateInput"] input{font-size:.98rem!important;font-weight:700!important}
+[data-testid="stDateInput"] label p{color:var(--laras-green)!important;font-weight:820!important}
+
+/* Calendar portal. Keep selected range readable and default cells bright.
+   The companion .streamlit/config.toml sets the underlying Streamlit theme. */
+[data-baseweb="popover"] [data-baseweb="calendar"],
+[data-baseweb="calendar"]{background:#FFF!important;color:#254A3A!important;
+  border:0!important;border-radius:16px!important;
+  box-shadow:0 14px 40px rgba(34,75,44,.17)!important}
+[data-baseweb="calendar"] [role="gridcell"],
+[data-baseweb="calendar"] [role="gridcell"] button{
+  color:#254A3A!important;-webkit-text-fill-color:#254A3A!important}
+[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"],
+[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"] button,
+[data-baseweb="calendar"] [aria-selected="true"]{
+  background:#31754B!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important}
+[data-baseweb="calendar"] [aria-disabled="true"],
+[data-baseweb="calendar"] [aria-disabled="true"] *{color:#A4B2A5!important}
+[data-baseweb="calendar"] [role="gridcell"]:hover:not([aria-disabled="true"]){
+  background:#EAF4E7!important;border-radius:10px}
+
+/* Methodology pair: one CSS grid, exact same height, spacing and size. */
+.ux-method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:24px;align-items:stretch;margin:4px 0 18px}
+.ux-method-card{min-height:375px;height:100%;padding:34px 36px 31px;
+  display:flex;flex-direction:column;min-width:0;border:0;border-radius:22px;
+  background:#fff;box-shadow:var(--laras-shadow);color:var(--laras-ink)}
+.ux-method-card h3{font-size:clamp(1.4rem,1.7vw,1.65rem)!important;
+  letter-spacing:-.035em!important;font-weight:850!important;
+  line-height:1.25!important;color:var(--laras-ink)!important;
+  margin:0 0 21px!important}
+.ux-method-card p{font-size:1rem;line-height:1.7;color:#455E4D;margin:0}
+.ux-method-card-structure .ux-method-card-top p{max-width:580px}
+.ux-method-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:27px 0 20px}
+.ux-method-stat{display:flex;flex-direction:column;justify-content:center;gap:9px;
+  background:#EEF5E9;border-radius:17px;padding:18px 23px;min-height:130px}
+.ux-method-stat strong{font-size:2.38rem;line-height:1;font-weight:900;color:#254A3A;letter-spacing:-.055em}
+.ux-method-stat span{font-size:.97rem;color:#496450;font-weight:630}
+.ux-method-card-footer{margin-top:auto!important;font-size:.95rem!important}
+.ux-method-card-footer strong{color:#254A3A;font-weight:800}
+.ux-method-limit-list{margin:0;padding:0;list-style:none;flex:1;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ux-method-limit-list li{display:grid;grid-template-columns:33px minmax(0,1fr);
+  align-items:start;gap:15px;font-size:1rem;line-height:1.57;
+  font-weight:520;color:#405947}
+.ux-method-limit-list strong{font-weight:810;color:#254A3A}
+.ux-limit-no{display:grid;place-items:center;width:32px;height:32px;
+  border-radius:11px;background:#E9F3E7;color:#2E7449;font-weight:850;font-size:.86rem}
+
+/* Methodology layout rhythm: clear separation without card outlines. */
+.ux-method-grid{margin-bottom:8px!important}
+.ux-method-card-gap{display:block;height:24px;min-height:24px}
+.ux-method-cta-gap{display:block;height:28px;min-height:28px}
+.method-cta{border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;padding:0 2px 10px!important;margin:0 0 8px!important}
+.method-cta h3{font-size:clamp(1.5rem,1.8vw,1.85rem)!important;
+  color:#203C2C!important;line-height:1.2!important;margin:13px 0 9px!important}
+.method-cta p{font-size:.96rem!important;line-height:1.65!important;color:#486451!important}
+@media(max-width:590px){.ux-method-card-gap{height:18px;min-height:18px}
+  .ux-method-cta-gap{height:22px;min-height:22px}}
+
+/* Plotly panel title already communicates meaning; remove annotation remnants. */
+[data-testid="stPlotlyChart"]{border:0!important;box-shadow:var(--laras-shadow)!important;
+  padding:14px 13px 11px;border-radius:20px!important}
+[data-testid="stPlotlyChart"] .annotation-text{display:none!important}
+@media(max-width:990px){
+  .ux-method-grid{grid-template-columns:1fr;gap:18px}
+  .ux-method-card{height:auto;min-height:0;padding:28px}
+  .ux-method-limit-list{gap:21px}
+}
+@media(max-width:590px){
+  .ux-method-card{padding:25px 23px}
+  .ux-method-card h3{font-size:1.36rem!important}
+  .ux-method-stat{padding:16px;min-height:110px}
+  .ux-method-limit-list li{font-size:.94rem}
+  .st-key-filter_booking_panel,.st-key-filter_air_panel{padding:19px 17px 18px!important}
+}
+
 </style>""", unsafe_allow_html=True)
 
 # ---------------- SIDEBAR ----------------
@@ -1076,7 +1204,7 @@ elif halaman == "Overview Booking":
         "Pantau jumlah booking, tingkat penyelesaian, alasan tidak selesai, dan distribusi jenis kendaraan.",
         "hero_booking.webp",
     )
-    with st.container(border=True):
+    with st.container(border=False, key="filter_booking_panel"):
         panel_head("calendar", "Filter Periode", "Seluruh KPI dan grafik mengikuti rentang tanggal ini.")
         awal, akhir = filter_periode("booking", "Pilih rentang tanggal booking")
     try:
@@ -1217,7 +1345,6 @@ elif halaman == "Overview Booking":
                     st.caption("Batang memudahkan perbandingan jumlah antarkategori.")
             else:
                 st.info("Tidak ada data kendaraan.")
-            st.markdown("<div class='pill-note'>Warna membedakan jenis kendaraan; grafik memakai angka asli dari periode terpilih.</div>", unsafe_allow_html=True)
 
         with st.expander("Rincian alasan dan unduh CSV"):
             st.dataframe(alasan, use_container_width=True, hide_index=True)
@@ -1248,7 +1375,7 @@ elif halaman == "Analisis Kualitas Udara":
         "Eksplorasi tren konsentrasi PM2.5 dan bandingkan secara deskriptif dengan performa booking.",
         "hero_air.webp",
     )
-    with st.container(border=True):
+    with st.container(border=False, key="filter_air_panel"):
         panel_head("calendar", "Ringkasan Periode", "Filter ini mengendalikan KPI dan kedua grafik.")
         awal, akhir = filter_periode("udara", "Pilih rentang tanggal kualitas udara")
     try:
@@ -1274,7 +1401,7 @@ elif halaman == "Analisis Kualitas Udara":
                 panel_head("chart", "Grafik Konsentrasi Harian", "Rata-rata PM2.5 harian pada periode aktif." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
                 fig = px.line(udara, x="tanggal", y="pm25", color_discrete_sequence=["#39865B"], labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"})
                 fig.update_traces(line=dict(width=2.8))
-                plot_style(fig, 410, False, unit_label="PM2.5 / µg/m³")
+                plot_style(fig, 410, False)
                 st.plotly_chart(fig, use_container_width=True)
             with p2:
                 panel_head("cloud", "Sorotan Periode", "Pengamatan deskriptif dari data terpilih.")
@@ -1315,12 +1442,12 @@ elif halaman == "Analisis Kualitas Udara":
                 with x1:
                     panel_head("car", "Booking Tidak Selesai", "Jumlah booking tidak selesai per hari.")
                     f1 = px.line(gabung, x="tanggal", y="booking_tidak_selesai", labels={"tanggal": "Tanggal", "booking_tidak_selesai": "Booking Tidak Selesai"}, color_discrete_sequence=["#C8554F"])
-                    plot_style(f1, 360, False, unit_label="BOOKING / HARI")
+                    plot_style(f1, 360, False)
                     st.plotly_chart(f1, use_container_width=True)
                 with x2:
                     panel_head("cloud", "Rata-rata PM2.5", "Konsentrasi PM2.5 harian dari stasiun ITO." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
                     f2 = px.line(gabung, x="tanggal", y="pm25", labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"}, color_discrete_sequence=["#39865B"])
-                    plot_style(f2, 360, False, unit_label="PM2.5 / µg/m³")
+                    plot_style(f2, 360, False)
                     st.plotly_chart(f2, use_container_width=True)
                 st.markdown("<div class='pill-note'>Dua grafik memakai skala berbeda. Kemiripan pola tidak menunjukkan polusi menyebabkan booking gagal. Dataset booking merupakan sampel dan pemantauan udara hanya dari satu stasiun.</div>", unsafe_allow_html=True)
 
@@ -1412,98 +1539,44 @@ elif halaman == "Tentang Data & Metodologi":
          </div>""", unsafe_allow_html=True)
 
     section_head("03", "Struktur & Batasan Analisis", "Cakupan dan batasan yang perlu diketahui saat membaca hasil.")
-    warehouse_col, limits_col = st.columns(2, gap="medium")
-    with warehouse_col:
-        st.markdown("""<div class='method-fact'>
+    # Satu grid HTML memastikan kedua card memiliki tinggi dan padding identik.
+    st.markdown("""<section class='ux-method-grid' aria-label='Struktur dan batasan analisis'>
+      <article class='ux-method-card ux-method-card-structure'>
+        <div class='ux-method-card-top'>
           <h3>Struktur Data Warehouse</h3>
           <p>Model Galaxy Schema memisahkan pengukuran utama ke tabel fakta dan konteks analisis ke tabel dimensi.</p>
-          <div class='stat-row'><div class='stat-chip'><b>9</b><span>Tabel dimensi</span></div>
-          <div class='stat-chip'><b>4</b><span>Tabel fakta</span></div></div>
-          <p style='font-size:.82rem'>Total 13 tabel analitis yang saling terhubung.</p>
-          </div>""", unsafe_allow_html=True)
-    with limits_col:
-        st.markdown("""<div class='method-fact'>
-          <h3>Batasan Interpretasi</h3>
-          <div class='method-limit'><span class='method-dot'>1</span><span>Data booking adalah <b>sampel 10.000 booking</b>, bukan total transaksi layanan.</span></div>
-          <div class='method-limit'><span class='method-dot'>2</span><span>PM2.5 berasal dari <b>satu stasiun pengamatan</b>, yakni ITO Delhi.</span></div>
-          <div class='method-limit'><span class='method-dot'>3</span><span>Perbandingan hanya <b>deskriptif</b>; tidak membuktikan polusi menyebabkan booking gagal.</span></div>
-          <div class='method-limit'><span class='method-dot'>4</span><span>Ilustrasi kondisi udara adalah <b>simbol visual</b>, bukan klasifikasi AQI resmi.</span></div>
-          </div>""", unsafe_allow_html=True)
+        </div>
+        <div class='ux-method-stats' aria-label='Jumlah tabel data warehouse'>
+          <div class='ux-method-stat'><strong>9</strong><span>Tabel dimensi</span></div>
+          <div class='ux-method-stat'><strong>4</strong><span>Tabel fakta</span></div>
+        </div>
+        <p class='ux-method-card-footer'>Total <strong>13 tabel analitis</strong> yang saling terhubung.</p>
+      </article>
+      <article class='ux-method-card ux-method-card-limits'>
+        <h3>Batasan Interpretasi</h3>
+        <ol class='ux-method-limit-list'>
+          <li><span class='ux-limit-no'>1</span><span>Data booking adalah <strong>sampel 10.000 booking</strong>, bukan total transaksi layanan.</span></li>
+          <li><span class='ux-limit-no'>2</span><span>PM2.5 berasal dari <strong>satu stasiun pengamatan</strong>, yakni ITO Delhi.</span></li>
+          <li><span class='ux-limit-no'>3</span><span>Perbandingan hanya <strong>deskriptif</strong>; tidak membuktikan polusi menyebabkan booking gagal.</span></li>
+          <li><span class='ux-limit-no'>4</span><span>Ilustrasi kondisi udara adalah simbol visual, bukan klasifikasi AQI resmi.</span></li>
+        </ol>
+      </article>
+    </section>""", unsafe_allow_html=True)
+
+    st.markdown('<div class="ux-method-card-gap" aria-hidden="true"></div>', unsafe_allow_html=True)
 
     with st.expander("Lihat daftar tabel warehouse"):
         st.markdown("**Fakta:** `fact_perjalanan_selesai`, `fact_pembatalan`, `fact_air_quality`, `fact_ringkasan_harian`.")
         st.markdown("**Dimensi:** `dim_date`, `dim_datetime_15min`, `dim_customer`, `dim_vehicle_type`, `dim_location`, `dim_booking_status`, `dim_payment_method`, `dim_reason`, `dim_station`.")
 
-    with st.container(border=True):
-        st.markdown("<div class='method-cta'><span class='eyebrow'>LANJUTKAN EKSPLORASI</span><h3>Mulai eksplorasi data</h3><p>Pilih topik dan lanjutkan membaca temuan berdasarkan data historis.</p></div>", unsafe_allow_html=True)
-        link1, link2 = st.columns(2, gap="medium")
-        with link1:
-            st.button("Jelajahi Overview Booking", type="primary", use_container_width=True, on_click=pindah_halaman, args=("Overview Booking",))
-        with link2:
-            st.button("Jelajahi Kualitas Udara", use_container_width=True, on_click=pindah_halaman, args=("Analisis Kualitas Udara",))
+    # CTA bebas frame/border: area ini memisahkan diri lewat whitespace, bukan garis hitam.
+    st.markdown('<div class="ux-method-cta-gap" aria-hidden="true"></div>', unsafe_allow_html=True)
+    st.markdown("<div class='method-cta'><span class='eyebrow'>LANJUTKAN EKSPLORASI</span><h3>Mulai eksplorasi data</h3><p>Pilih topik dan lanjutkan membaca temuan berdasarkan data historis.</p></div>", unsafe_allow_html=True)
+    link1, link2 = st.columns(2, gap="medium")
+    with link1:
+        st.button("Jelajahi Overview Booking", type="primary", use_container_width=True, on_click=pindah_halaman, args=("Overview Booking",))
+    with link2:
+        st.button("Jelajahi Kualitas Udara", use_container_width=True, on_click=pindah_halaman, args=("Analisis Kualitas Udara",))
 
 st.divider()
 st.caption("LARAS · Analitik Booking & Kualitas Udara · Studi kasus akademik independen, Delhi NCR 2024 · Bukan layanan resmi Uber · Perbandingan bersifat deskriptif.")
-
-
-st.markdown(r"""<style>
-.ux-air-disclaimer{bottom:12px;left:18px;right:18px;width:fit-content;
-  max-width:calc(100% - 36px);padding:8px 12px;border:1px solid #DDEBDF;
-  background:rgba(255,255,255,.72);backdrop-filter:blur(3px);color:#355844;font-size:.75rem;
-  line-height:1.45;border-radius:10px}
-
-/* Final override: improve contrast and remove harsh borders on option/disclosure surfaces. */
-.stButton button[kind="primary"],
-.stDownloadButton button[kind="primary"],
-section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
-  background:#254A3A!important;
-  border:0!important;
-  color:#FFFFFF!important;
-}
-.stButton button[kind="primary"] *,
-.stDownloadButton button[kind="primary"] *,
-section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] *{
-  color:#FFFFFF!important;
-  fill:#FFFFFF!important;
-  opacity:1!important;
-}
-.stButton button:not([kind="primary"]),
-.stDownloadButton button:not([kind="primary"]){
-  border:1px solid #D9E5D8!important;
-  color:#254A3A!important;
-}
-.stButton button:not([kind="primary"]) *,
-.stDownloadButton button:not([kind="primary"]) *{
-  color:#254A3A!important;
-  fill:#254A3A!important;
-  opacity:1!important;
-}
-[data-testid="stExpander"]{
-  background:#FFFFFF!important;
-  border:0!important;
-  outline:none!important;
-  box-shadow:0 8px 18px rgba(40,75,47,.07)!important;
-  border-radius:18px!important;
-}
-[data-testid="stExpander"] details,
-[data-testid="stExpander"] > div,
-[data-testid="stExpander"] summary{
-  border:0!important;
-  box-shadow:none!important;
-}
-[data-testid="stExpander"] summary{
-  padding:10px 8px!important;
-  background:#FFFFFF!important;
-}
-[data-testid="stExpander"] summary:hover{
-  background:#F7FAF5!important;
-}
-[data-testid="stVerticalBlockBorderWrapper"]{
-  border:1px solid #DDE6DB!important;
-  box-shadow:0 10px 24px rgba(40,75,47,.06)!important;
-}
-[data-testid="stVerticalBlockBorderWrapper"] *{
-  border-color:#DDE6DB;
-}
-
-</style>""", unsafe_allow_html=True)
