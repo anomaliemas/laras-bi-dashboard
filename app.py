@@ -22,6 +22,7 @@ AKHIR_2024 = date(2024, 12, 31)
 ROOT = Path(__file__).resolve().parent
 VISUAL = ROOT / "assets" / "visual"
 SNAPSHOT_ROOT = ROOT / "data"
+APP_UI_BUILD = "UI V8 · KALENDER CERAH"  # Verification marker: visible in topbar/sidebar
 
 # ---------------- DATA SOURCES ----------------
 # The local app prefers PostgreSQL when valid credentials are configured.
@@ -827,28 +828,6 @@ section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:2.
 [data-testid="stPlotlyChart"] .xtick text,[data-testid="stPlotlyChart"] .ytick text,
 [data-testid="stPlotlyChart"] .legendtext{fill:#526858!important;opacity:1!important;font-size:12px!important}
 [data-testid="stPlotlyChart"] .annotation-text{fill:#38664B!important;font-weight:800!important}
-/* Native inputs + portal calendar: force one light, legible visual family. */
-[data-testid="stDateInput"] label,[data-testid="stDateInput"] label p{color:#254A3A!important;
-  font-weight:850!important;font-size:.96rem!important;opacity:1!important}
-[data-testid="stDateInput"] [data-baseweb="input"],
-[data-testid="stDateInput"] [data-baseweb="input"]>div{background:#FFF!important;
-  color:#254A3A!important;border-color:#C8DAC8!important;border-radius:12px!important}
-[data-testid="stDateInput"] input{background:#FFF!important;color:#254A3A!important;
-  -webkit-text-fill-color:#254A3A!important;font-weight:700!important}
-[data-testid="stDateInput"] button,[data-testid="stDateInput"] svg{color:#254A3A!important}
-[data-baseweb="popover"] [data-baseweb="calendar"],
-[data-baseweb="calendar"],
-[data-baseweb="datepicker"] [data-baseweb="calendar"]{background:#FFF!important;
-  color:#254A3A!important;border:1px solid #D3E1D0!important;
-  border-radius:16px!important;box-shadow:0 18px 40px rgba(35,73,44,.2)!important}
-[data-baseweb="calendar"] [role="grid"],
-[data-baseweb="calendar"] [role="row"],
-[data-baseweb="calendar"] [role="columnheader"]{color:#254A3A!important;background:transparent!important}
-[data-baseweb="calendar"] button{color:#254A3A!important}
-[data-baseweb="calendar"] [aria-disabled="true"]{color:#97A59A!important}
-[data-baseweb="calendar"] [aria-selected="true"],
-[data-baseweb="calendar"] [data-highlighted="true"]{background:#3E8A58!important;color:#FFF!important}
-[data-baseweb="calendar"] [aria-selected="true"] *{color:#FFF!important}
 /* Buttons and disclosures */
 .stButton button,.stDownloadButton button{min-height:48px!important;border-radius:13px!important;
   font-weight:760!important;box-shadow:0 4px 10px #284A3110!important;
@@ -879,10 +858,6 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary
 [data-testid="stMarkdownContainer"]>p{color:#526A58!important}
 [data-testid="stMainBlockContainer"] hr,[data-testid="stDivider"] hr{
   border-color:#D4E1D4!important;opacity:1!important}
-[data-baseweb="calendar"]>div,[data-baseweb="calendar"] [role="gridcell"]{
-  background-color:#FFFFFF!important;color:#254A3A!important}
-[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"]{
-  background-color:#3E8A58!important;color:#FFFFFF!important}
 /* Methodology CTA: consistent light surface, no black boundary. */
 .method-cta{padding:7px 1px 9px}
 .method-cta h3{font-size:1.45rem!important;margin:7px 0!important;color:#254A3A!important}
@@ -954,6 +929,8 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
 [data-testid="stExpander"] > div{border:0!important;outline:0!important;box-shadow:none!important}
 [data-testid="stExpander"] summary{background:#fff!important;padding:11px 9px!important;color:var(--laras-green)!important}
 [data-testid="stExpander"] summary:hover{background:#F5F9F3!important}
+[data-testid="stExpander"] details,[data-testid="stExpander"] summary{outline:none!important;border:0!important}
+[data-testid="stExpander"]:focus-within{outline:2px solid #AFCDB1!important;outline-offset:2px}
 
 /* Period filter: one borderless, pale surface, comfortable vertical rhythm. */
 .st-key-filter_booking_panel,.st-key-filter_air_panel{
@@ -965,34 +942,6 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
   border:0!important;box-shadow:none!important}
 .st-key-filter_booking_panel .panel-heading,
 .st-key-filter_air_panel .panel-heading{margin:0 0 18px!important}
-[data-testid="stDateInput"] [data-baseweb="input"],
-[data-testid="stDateInput"] [data-baseweb="input"]>div,
-[data-testid="stDateInput"] input{
-  background:#F8FAF7!important;color:var(--laras-green)!important;
-  -webkit-text-fill-color:var(--laras-green)!important}
-[data-testid="stDateInput"] [data-baseweb="input"]>div{
-  border:1px solid #DDE8DB!important;box-shadow:none!important}
-[data-testid="stDateInput"] input{font-size:.98rem!important;font-weight:700!important}
-[data-testid="stDateInput"] label p{color:var(--laras-green)!important;font-weight:820!important}
-
-/* Calendar portal. Keep selected range readable and default cells bright.
-   The companion .streamlit/config.toml sets the underlying Streamlit theme. */
-[data-baseweb="popover"] [data-baseweb="calendar"],
-[data-baseweb="calendar"]{background:#FFF!important;color:#254A3A!important;
-  border:0!important;border-radius:16px!important;
-  box-shadow:0 14px 40px rgba(34,75,44,.17)!important}
-[data-baseweb="calendar"] [role="gridcell"],
-[data-baseweb="calendar"] [role="gridcell"] button{
-  color:#254A3A!important;-webkit-text-fill-color:#254A3A!important}
-[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"],
-[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"] button,
-[data-baseweb="calendar"] [aria-selected="true"]{
-  background:#31754B!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important}
-[data-baseweb="calendar"] [aria-disabled="true"],
-[data-baseweb="calendar"] [aria-disabled="true"] *{color:#A4B2A5!important}
-[data-baseweb="calendar"] [role="gridcell"]:hover:not([aria-disabled="true"]){
-  background:#EAF4E7!important;border-radius:10px}
-
 /* Methodology pair: one CSS grid, exact same height, spacing and size. */
 .ux-method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:24px;align-items:stretch;margin:4px 0 18px}
@@ -1023,15 +972,15 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
 
 /* Methodology layout rhythm: clear separation without card outlines. */
 .ux-method-grid{margin-bottom:8px!important}
-.ux-method-card-gap{display:block;height:24px;min-height:24px}
-.ux-method-cta-gap{display:block;height:28px;min-height:28px}
+.ux-method-card-gap{display:block;height:46px;min-height:46px}
+.ux-method-cta-gap{display:block;height:44px;min-height:44px}
 .method-cta{border:0!important;outline:0!important;box-shadow:none!important;
   background:transparent!important;padding:0 2px 10px!important;margin:0 0 8px!important}
 .method-cta h3{font-size:clamp(1.5rem,1.8vw,1.85rem)!important;
   color:#203C2C!important;line-height:1.2!important;margin:13px 0 9px!important}
 .method-cta p{font-size:.96rem!important;line-height:1.65!important;color:#486451!important}
-@media(max-width:590px){.ux-method-card-gap{height:18px;min-height:18px}
-  .ux-method-cta-gap{height:22px;min-height:22px}}
+@media(max-width:590px){.ux-method-card-gap{height:28px;min-height:28px}
+  .ux-method-cta-gap{height:30px;min-height:30px}}
 
 /* Plotly panel title already communicates meaning; remove annotation remnants. */
 [data-testid="stPlotlyChart"]{border:0!important;box-shadow:var(--laras-shadow)!important;
@@ -1048,6 +997,113 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
   .ux-method-stat{padding:16px;min-height:110px}
   .ux-method-limit-list li{font-size:.94rem}
   .st-key-filter_booking_panel,.st-key-filter_air_panel{padding:19px 17px 18px!important}
+}
+
+
+/* Temporary unmistakable deployed-version indicator. */
+.ux-topbar-meta .ux-build-label{background:#254A3A!important;color:#FFFFFF!important;
+  border:0!important;font-weight:850!important;letter-spacing:.065em!important;
+  padding:9px 13px!important}
+
+/* ── LARAS V8: Kalender terang, kontras konsisten ───────────────────────────
+   Input tanggal + portal kalender terpisah dari layout utama di Streamlit.
+   Gunakan config.toml (theme.base=light) agar warna sistem portal benar.
+   Selector tambahan ini mendukung varian DateInput lama dan baru. */
+[data-testid="stDateInput"] label,
+[data-testid="stDateInput"] label p{
+  color:#254A3A!important;font-size:1rem!important;font-weight:800!important;opacity:1!important;
+}
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stDateInput"] [data-baseweb="base-input"],
+[data-testid="stDateInput"] [data-baseweb="input"]>div,
+[data-testid="stDateInput"] [data-baseweb="base-input"]>div,
+[data-testid="stDateInput"] [data-baseweb="datepicker"],
+[data-testid="stDateInput"] [role="group"],
+[data-testid="stDateInput"] input{
+  background-color:#FFFFFF!important;
+  color:#254A3A!important;
+  -webkit-text-fill-color:#254A3A!important;
+  border-color:#D8E6D7!important;
+  box-shadow:none!important;
+}
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stDateInput"] [data-baseweb="datepicker"],
+[data-testid="stDateInput"] [role="group"]{
+  border:1px solid #D8E6D7!important;border-radius:13px!important;
+}
+[data-testid="stDateInput"] input{
+  font-size:1rem!important;font-weight:720!important;caret-color:#254A3A!important;
+}
+[data-testid="stDateInput"] input::selection{background:#D7EBCF!important;color:#254A3A!important}
+[data-testid="stDateInput"] svg,
+[data-testid="stDateInput"] button{
+  color:#326847!important;opacity:1!important;
+}
+[data-testid="stDateInput"] button svg{
+  stroke:currentColor!important;color:#326847!important;
+}
+[data-testid="stDateInput"] :is(input,[role="group"]):focus-visible{
+  outline:2px solid #6DAC78!important;outline-offset:2px!important;
+}
+/* Popup kalender BaseWeb, dirender di portal di luar container input. */
+[data-baseweb="popover"]:has([data-baseweb="calendar"]),
+[data-baseweb="popover"]:has([role="grid"]),
+[data-baseweb="calendar"],
+[data-baseweb="datepicker"] [data-baseweb="calendar"],
+[data-baseweb="calendar"]>div{
+  background:#FFFFFF!important;background-color:#FFFFFF!important;
+  color:#254A3A!important;
+  border-color:#E3EBE2!important;
+}
+[data-baseweb="calendar"],
+[data-baseweb="popover"]:has([data-baseweb="calendar"]){
+  border:1px solid #E0E9DE!important;border-radius:16px!important;
+  box-shadow:0 18px 40px rgba(27,63,39,.15)!important;
+  overflow:hidden;
+}
+[data-baseweb="calendar"] :is([role="grid"],[role="row"],[role="rowgroup"],
+  [role="columnheader"],[role="gridcell"]){
+  background-color:#FFFFFF!important;color:#254A3A!important;
+}
+[data-baseweb="calendar"] :is(button,[role="button"]),
+[data-baseweb="calendar"] [role="gridcell"] :is(button,span,div),
+[data-baseweb="calendar"] [role="columnheader"]{
+  color:#254A3A!important;-webkit-text-fill-color:#254A3A!important;
+  opacity:1!important;
+}
+/* Rentang tanggal: warna ringan, tanggal terpilih hijau solid. */
+[data-baseweb="calendar"] [data-highlighted="true"]:not([aria-selected="true"]),
+[data-baseweb="calendar"] [data-range-selected="true"]:not([aria-selected="true"]){
+  background:#E9F4E7!important;color:#254A3A!important;
+}
+[data-baseweb="calendar"] :is([aria-selected="true"],[data-selected="true"]),
+[data-baseweb="calendar"] :is([aria-selected="true"],[data-selected="true"]) :is(button,span,div){
+  background-color:#39865B!important;color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+[data-baseweb="calendar"] [aria-disabled="true"],
+[data-baseweb="calendar"] [aria-disabled="true"] *{
+  color:#9CAB9C!important;-webkit-text-fill-color:#9CAB9C!important;
+}
+[data-baseweb="calendar"] [role="gridcell"]:hover:not([aria-disabled="true"]):not([aria-selected="true"]){
+  background:#E9F4E7!important;
+}
+/* Popup kalender React Aria pada rilis Streamlit baru. */
+[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]),
+[data-rac] [role="grid"],
+[data-rac] [role="gridcell"]{
+  background-color:#FFFFFF!important;color:#254A3A!important;
+}
+[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]) button{
+  color:#254A3A!important;
+}
+[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]) [aria-selected="true"]{
+  background:#39865B!important;color:#FFFFFF!important;
+}
+/* Visually separate the input from surrounding card without black outlines. */
+.st-key-filter_booking_panel [data-testid="stDateInput"],
+.st-key-filter_air_panel [data-testid="stDateInput"]{
+  border:0!important;background:transparent!important;
 }
 
 </style>""", unsafe_allow_html=True)
@@ -1081,6 +1137,7 @@ for target, title, icon, key in MENU:
     )
 st.sidebar.divider()
 st.sidebar.caption("Studi kasus analitik independen · Data tidak real-time")
+st.sidebar.caption(f"Versi tampilan: {APP_UI_BUILD}")
 
 if st.sidebar.button("Periksa koneksi data", type="secondary", use_container_width=True):
     st.cache_data.clear()
@@ -1103,7 +1160,8 @@ st.markdown(
       <div class='ux-brand'><strong class='ux-wordmark'>LARAS</strong>
         <span class='ux-brand-subtitle'>BOOKING &amp; KUALITAS UDARA</span></div>
       <div class='ux-topbar-meta'><span>DELHI NCR / 2024</span>
-        <span class='ux-data-status {escape(mode_class)}'>{escape(mode_label)}</span></div>
+        <span class='ux-data-status {escape(mode_class)}'>{escape(mode_label)}</span>
+        <span class='ux-build-label'>{escape(APP_UI_BUILD)}</span></div>
     </header>""",
     unsafe_allow_html=True,
 )
@@ -1563,14 +1621,14 @@ elif halaman == "Tentang Data & Metodologi":
       </article>
     </section>""", unsafe_allow_html=True)
 
-    st.markdown('<div class="ux-method-card-gap" aria-hidden="true"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="ux-method-card-gap" aria-hidden="true">&nbsp;</div>', unsafe_allow_html=True)
 
     with st.expander("Lihat daftar tabel warehouse"):
         st.markdown("**Fakta:** `fact_perjalanan_selesai`, `fact_pembatalan`, `fact_air_quality`, `fact_ringkasan_harian`.")
         st.markdown("**Dimensi:** `dim_date`, `dim_datetime_15min`, `dim_customer`, `dim_vehicle_type`, `dim_location`, `dim_booking_status`, `dim_payment_method`, `dim_reason`, `dim_station`.")
 
     # CTA bebas frame/border: area ini memisahkan diri lewat whitespace, bukan garis hitam.
-    st.markdown('<div class="ux-method-cta-gap" aria-hidden="true"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="ux-method-cta-gap" aria-hidden="true">&nbsp;</div>', unsafe_allow_html=True)
     st.markdown("<div class='method-cta'><span class='eyebrow'>LANJUTKAN EKSPLORASI</span><h3>Mulai eksplorasi data</h3><p>Pilih topik dan lanjutkan membaca temuan berdasarkan data historis.</p></div>", unsafe_allow_html=True)
     link1, link2 = st.columns(2, gap="medium")
     with link1:
