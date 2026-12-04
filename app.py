@@ -1444,3 +1444,66 @@ elif halaman == "Tentang Data & Metodologi":
 
 st.divider()
 st.caption("LARAS · Analitik Booking & Kualitas Udara · Studi kasus akademik independen, Delhi NCR 2024 · Bukan layanan resmi Uber · Perbandingan bersifat deskriptif.")
+
+
+st.markdown(r"""<style>
+.ux-air-disclaimer{bottom:12px;left:18px;right:18px;width:fit-content;
+  max-width:calc(100% - 36px);padding:8px 12px;border:1px solid #DDEBDF;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(3px);color:#355844;font-size:.75rem;
+  line-height:1.45;border-radius:10px}
+
+/* Final override: improve contrast and remove harsh borders on option/disclosure surfaces. */
+.stButton button[kind="primary"],
+.stDownloadButton button[kind="primary"],
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
+  background:#254A3A!important;
+  border:0!important;
+  color:#FFFFFF!important;
+}
+.stButton button[kind="primary"] *,
+.stDownloadButton button[kind="primary"] *,
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] *{
+  color:#FFFFFF!important;
+  fill:#FFFFFF!important;
+  opacity:1!important;
+}
+.stButton button:not([kind="primary"]),
+.stDownloadButton button:not([kind="primary"]){
+  border:1px solid #D9E5D8!important;
+  color:#254A3A!important;
+}
+.stButton button:not([kind="primary"]) *,
+.stDownloadButton button:not([kind="primary"]) *{
+  color:#254A3A!important;
+  fill:#254A3A!important;
+  opacity:1!important;
+}
+[data-testid="stExpander"]{
+  background:#FFFFFF!important;
+  border:0!important;
+  outline:none!important;
+  box-shadow:0 8px 18px rgba(40,75,47,.07)!important;
+  border-radius:18px!important;
+}
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] > div,
+[data-testid="stExpander"] summary{
+  border:0!important;
+  box-shadow:none!important;
+}
+[data-testid="stExpander"] summary{
+  padding:10px 8px!important;
+  background:#FFFFFF!important;
+}
+[data-testid="stExpander"] summary:hover{
+  background:#F7FAF5!important;
+}
+[data-testid="stVerticalBlockBorderWrapper"]{
+  border:1px solid #DDE6DB!important;
+  box-shadow:0 10px 24px rgba(40,75,47,.06)!important;
+}
+[data-testid="stVerticalBlockBorderWrapper"] *{
+  border-color:#DDE6DB;
+}
+
+</style>""", unsafe_allow_html=True)
