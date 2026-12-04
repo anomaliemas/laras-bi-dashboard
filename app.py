@@ -492,18 +492,35 @@ def warna_kendaraan(data: pd.DataFrame) -> dict[str, str]:
 
 
 def plot_style(fig, height=390, legend=True):
+    """Shared high-contrast Plotly style (axis titles, ticks and legend)."""
+    # Axis titles require their *own* font: relying on template/theme inheritance
+    # made them almost invisible even though the tick numbers stayed readable.
+    has_x_title = bool(fig.layout.xaxis.title.text)
+    has_y_title = bool(fig.layout.yaxis.title.text)
+    axis_title_font = dict(family="Arial, sans-serif", size=15, color="#254A3A")
+    tick_font = dict(family="Arial, sans-serif", size=12, color="#425A49")
     fig.update_layout(
         template="plotly_white",
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#ffffff",
-        font=dict(family="Arial, sans-serif", color="#365244", size=12),
-        margin=dict(l=18, r=23, t=48 if legend else 22, b=24),
+        plot_bgcolor="#FFFFFF",
+        font=dict(family="Arial, sans-serif", color="#254A3A", size=13),
+        # Give the bold axis titles enough room on desktop and narrow screens.
+        margin=dict(l=64 if has_y_title else 28, r=28,
+                    t=56 if legend else 28, b=62 if has_x_title else 32),
         hovermode="x unified",
         hoverlabel=dict(bgcolor="#FFFFFF", font_color="#254A3A"),
-        legend=dict(orientation="h", y=1.11, x=0, title_text="") if legend else dict(visible=False),
-        xaxis=dict(showgrid=False, showline=True, linecolor="#D9E4D8", tickfont=dict(color="#53675B")),
-        yaxis=dict(gridcolor="#E8EEE7", zeroline=False, tickfont=dict(color="#53675B")),
+        legend=(dict(orientation="h", y=1.11, x=0, title_text="",
+                     font=dict(color="#365244", size=12))
+                if legend else dict(visible=False)),
+        xaxis=dict(showgrid=False, showline=True, linecolor="#CEDBCB",
+                   tickfont=tick_font,
+                   title=dict(font=axis_title_font, standoff=18),
+                   automargin=True),
+        yaxis=dict(gridcolor="#E8EEE7", zeroline=False,
+                   tickfont=tick_font,
+                   title=dict(font=axis_title_font, standoff=19),
+                   automargin=True),
     )
     return fig
 
@@ -859,6 +876,23 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary
 @media(prefers-reduced-motion:reduce){
   .stButton button,.stDownloadButton button,.ux-route-card,.metric-visual{transition:none!important}
   .stButton button:hover,.stDownloadButton button:hover,.ux-route-card:hover,.metric-visual:hover{transform:none!important}
+}
+
+/* Plotly axis labels: enforce contrast even when Streamlit's theme overrides SVG text. */
+[data-testid="stPlotlyChart"] .xtitle,
+[data-testid="stPlotlyChart"] .ytitle{
+  fill:#254A3A!important;
+  color:#254A3A!important;
+  opacity:1!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:15px!important;
+  font-weight:800!important;
+}
+[data-testid="stPlotlyChart"] .xtick text,
+[data-testid="stPlotlyChart"] .ytick text{
+  fill:#425A49!important;
+  opacity:1!important;
+  font-size:12px!important;
 }
 
 </style>""", unsafe_allow_html=True)
