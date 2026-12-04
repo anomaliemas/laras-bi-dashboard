@@ -22,7 +22,7 @@ AKHIR_2024 = date(2024, 12, 31)
 ROOT = Path(__file__).resolve().parent
 VISUAL = ROOT / "assets" / "visual"
 SNAPSHOT_ROOT = ROOT / "data"
-APP_UI_BUILD = "UI V8 · KALENDER CERAH"  # Verification marker: visible in topbar/sidebar
+APP_UI_BUILD = "UI V9 · KALENDER TERANG"  # Verification marker: visible in topbar/sidebar
 
 # ---------------- DATA SOURCES ----------------
 # The local app prefers PostgreSQL when valid credentials are configured.
@@ -1005,107 +1005,92 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] svg{
   border:0!important;font-weight:850!important;letter-spacing:.065em!important;
   padding:9px 13px!important}
 
-/* ── LARAS V8: Kalender terang, kontras konsisten ───────────────────────────
-   Input tanggal + portal kalender terpisah dari layout utama di Streamlit.
-   Gunakan config.toml (theme.base=light) agar warna sistem portal benar.
-   Selector tambahan ini mendukung varian DateInput lama dan baru. */
+/* ── LARAS V9: coherent light Streamlit date inputs ─────────────────────────
+   V8 only repainted the calendar's date grid, leaving its parent popup dark.
+   Theme is configured in .streamlit/config.toml. The fallback styles below
+   always include the ENTIRE BaseWeb portal, not only the calendar grid.
+   The rules are isolated to date inputs; other popovers stay unchanged. */
 [data-testid="stDateInput"] label,
 [data-testid="stDateInput"] label p{
-  color:#254A3A!important;font-size:1rem!important;font-weight:800!important;opacity:1!important;
+  color:#254A3A!important;font-weight:800!important;opacity:1!important;
 }
-[data-testid="stDateInput"] [data-baseweb="input"],
-[data-testid="stDateInput"] [data-baseweb="base-input"],
-[data-testid="stDateInput"] [data-baseweb="input"]>div,
-[data-testid="stDateInput"] [data-baseweb="base-input"]>div,
+/* Dark surfaces in BaseWeb's range date field can be on intermediate wrappers. */
 [data-testid="stDateInput"] [data-baseweb="datepicker"],
-[data-testid="stDateInput"] [role="group"],
-[data-testid="stDateInput"] input{
+[data-testid="stDateInput"] [data-baseweb="datepicker"] :is(div,span,input,button),
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stDateInput"] [data-baseweb="input"] :is(div,span,input,button),
+[data-testid="stDateInput"] [data-baseweb="base-input"],
+[data-testid="stDateInput"] [data-baseweb="base-input"] :is(div,span,input,button){
   background-color:#FFFFFF!important;
   color:#254A3A!important;
   -webkit-text-fill-color:#254A3A!important;
-  border-color:#D8E6D7!important;
-  box-shadow:none!important;
 }
-[data-testid="stDateInput"] [data-baseweb="input"],
 [data-testid="stDateInput"] [data-baseweb="datepicker"],
-[data-testid="stDateInput"] [role="group"]{
-  border:1px solid #D8E6D7!important;border-radius:13px!important;
+[data-testid="stDateInput"] [data-baseweb="input"]{
+  border:1px solid #D7E5D6!important;border-radius:12px!important;
+  outline:0!important;box-shadow:none!important;
 }
 [data-testid="stDateInput"] input{
-  font-size:1rem!important;font-weight:720!important;caret-color:#254A3A!important;
+  background:#FFFFFF!important;color:#254A3A!important;
+  -webkit-text-fill-color:#254A3A!important;
+  font-weight:700!important;caret-color:#254A3A!important;
 }
-[data-testid="stDateInput"] input::selection{background:#D7EBCF!important;color:#254A3A!important}
-[data-testid="stDateInput"] svg,
-[data-testid="stDateInput"] button{
-  color:#326847!important;opacity:1!important;
+[data-testid="stDateInput"] input::selection,
+[data-testid="stDateInput"] span::selection{
+  background:#D7EBCF!important;color:#254A3A!important;
 }
-[data-testid="stDateInput"] button svg{
-  stroke:currentColor!important;color:#326847!important;
+[data-testid="stDateInput"] :is(svg,button){color:#326847!important;opacity:1!important;}
+[data-testid="stDateInput"] :is(svg,button):focus-visible,
+[data-testid="stDateInput"] input:focus-visible{
+  outline:2px solid #39865B!important;outline-offset:2px!important;
 }
-[data-testid="stDateInput"] :is(input,[role="group"]):focus-visible{
-  outline:2px solid #6DAC78!important;outline-offset:2px!important;
-}
-/* Popup kalender BaseWeb, dirender di portal di luar container input. */
+/* BaseWeb date popup is rendered in a body-level portal, not within stDateInput.
+   Target the popup ancestor with :has so the header AND the footer match. */
 [data-baseweb="popover"]:has([data-baseweb="calendar"]),
-[data-baseweb="popover"]:has([role="grid"]),
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) :is(div,section,header,footer,table,thead,tbody,tr,th,td,span,button),
 [data-baseweb="calendar"],
-[data-baseweb="datepicker"] [data-baseweb="calendar"],
-[data-baseweb="calendar"]>div{
-  background:#FFFFFF!important;background-color:#FFFFFF!important;
+[data-baseweb="calendar"] :is(div,section,header,footer,table,thead,tbody,tr,th,td,span,button){
+  background-color:#FFFFFF!important;
   color:#254A3A!important;
-  border-color:#E3EBE2!important;
-}
-[data-baseweb="calendar"],
-[data-baseweb="popover"]:has([data-baseweb="calendar"]){
-  border:1px solid #E0E9DE!important;border-radius:16px!important;
-  box-shadow:0 18px 40px rgba(27,63,39,.15)!important;
-  overflow:hidden;
-}
-[data-baseweb="calendar"] :is([role="grid"],[role="row"],[role="rowgroup"],
-  [role="columnheader"],[role="gridcell"]){
-  background-color:#FFFFFF!important;color:#254A3A!important;
-}
-[data-baseweb="calendar"] :is(button,[role="button"]),
-[data-baseweb="calendar"] [role="gridcell"] :is(button,span,div),
-[data-baseweb="calendar"] [role="columnheader"]{
-  color:#254A3A!important;-webkit-text-fill-color:#254A3A!important;
+  -webkit-text-fill-color:#254A3A!important;
+  border-color:#E0E9DE!important;
   opacity:1!important;
 }
-/* Rentang tanggal: warna ringan, tanggal terpilih hijau solid. */
-[data-baseweb="calendar"] [data-highlighted="true"]:not([aria-selected="true"]),
-[data-baseweb="calendar"] [data-range-selected="true"]:not([aria-selected="true"]){
-  background:#E9F4E7!important;color:#254A3A!important;
+[data-baseweb="popover"]:has([data-baseweb="calendar"]){
+  border:1px solid #DEE8DA!important;border-radius:16px!important;
+  box-shadow:0 18px 40px rgba(35,73,44,.18)!important;
+  overflow:hidden!important;
 }
-[data-baseweb="calendar"] :is([aria-selected="true"],[data-selected="true"]),
-[data-baseweb="calendar"] :is([aria-selected="true"],[data-selected="true"]) :is(button,span,div){
+/* Preserve selected dates & interval cues after neutralizing older red/dark styles. */
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) :is([aria-selected="true"],[data-selected="true"],[data-selection-start="true"],[data-selection-end="true"]),
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) :is([aria-selected="true"],[data-selected="true"],[data-selection-start="true"],[data-selection-end="true"]) :is(span,div,button){
   background-color:#39865B!important;color:#FFFFFF!important;
-  -webkit-text-fill-color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;border-radius:8px!important;
 }
-[data-baseweb="calendar"] [aria-disabled="true"],
-[data-baseweb="calendar"] [aria-disabled="true"] *{
-  color:#9CAB9C!important;-webkit-text-fill-color:#9CAB9C!important;
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) :is([data-highlighted="true"],[data-range-selected="true"],[data-in-range="true"]):not([aria-selected="true"]):not([data-selected="true"]){
+  background:#E9F4E7!important;color:#254A3A!important;
+  -webkit-text-fill-color:#254A3A!important;
 }
-[data-baseweb="calendar"] [role="gridcell"]:hover:not([aria-disabled="true"]):not([aria-selected="true"]){
-  background:#E9F4E7!important;
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) [aria-disabled="true"],
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) [aria-disabled="true"] *{
+  color:#97A69B!important;-webkit-text-fill-color:#97A69B!important;
 }
-/* Popup kalender React Aria pada rilis Streamlit baru. */
-[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]),
-[data-rac] [role="grid"],
-[data-rac] [role="gridcell"]{
-  background-color:#FFFFFF!important;color:#254A3A!important;
+/* Some recent Streamlit releases use React Aria rather than BaseWeb. */
+.react-aria-Popover:has(.react-aria-Calendar),
+[role="dialog"]:has(.react-aria-Calendar),
+.react-aria-Calendar,
+.react-aria-RangeCalendar{
+  background:#FFFFFF!important;color:#254A3A!important;
+  border-color:#DDE9DA!important;
 }
-[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]) button{
+.react-aria-CalendarCell:not([data-selected]),
+.react-aria-RangeCalendar [role="gridcell"]:not([data-selected]){
   color:#254A3A!important;
 }
-[role="dialog"]:has([role="grid"]):not([data-testid="stDialog"]) [aria-selected="true"]{
+.react-aria-CalendarCell[data-selected],
+.react-aria-RangeCalendar [data-selected]{
   background:#39865B!important;color:#FFFFFF!important;
 }
-/* Visually separate the input from surrounding card without black outlines. */
-.st-key-filter_booking_panel [data-testid="stDateInput"],
-.st-key-filter_air_panel [data-testid="stDateInput"]{
-  border:0!important;background:transparent!important;
-}
-
 </style>""", unsafe_allow_html=True)
 
 # ---------------- SIDEBAR ----------------
