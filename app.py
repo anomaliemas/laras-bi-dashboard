@@ -414,11 +414,36 @@ def info_panel(title: str, eyebrow: str, body: str):
     )
 
 
-def metric_box(title: str, value: str, icon: str, description: str = "", bg: str = "blue"):
+def metric_box(
+    title: str,
+    value: str,
+    icon: str,
+    description: str = "",
+    bg: str = "neutral",
+    progress: float | None = None,
+):
+    """Reusable KPI; progress is a status gauge, not an inferred trend."""
+    if value and " µg/m³" in value:
+        numeric, _ = value.split(" µg/m³", 1)
+        formatted_value = f"{escape(numeric)}<span class='metric-unit'>µg/m³</span>"
+    else:
+        formatted_value = escape(value) if value else "&nbsp;"
+    if progress is None:
+        ornament = f"<span class='metric-icon'>{ikon_svg(icon,22)}</span>"
+    else:
+        progress = max(0.0, min(100.0, float(progress)))
+        ornament = (
+            f"<span class='metric-gauge' role='img' aria-label='Proporsi {progress:.1f} persen'>"
+            f"<svg viewBox='0 0 48 48' aria-hidden='true'>"
+            f"<circle class='gauge-track' cx='24' cy='24' r='19' pathLength='100'/>"
+            f"<circle class='gauge-fill' cx='24' cy='24' r='19' pathLength='100' "
+            f"stroke-dasharray='{progress:.2f} 100' transform='rotate(-90 24 24)'/>"
+            f"</svg>{ikon_svg('check',18)}</span>"
+        )
     st.markdown(
-        f"""<div class='metric-visual {bg}'>
-        <div class='metric-top'><span>{escape(title)}</span><span class='metric-icon'>{ikon_svg(icon,22)}</span></div>
-        <div class='metric-number'>{escape(value) if value else '&nbsp;'}</div>
+        f"""<div class='metric-visual {escape(bg)}'>
+        <div class='metric-top'><span>{escape(title)}</span>{ornament}</div>
+        <div class='metric-number'>{formatted_value}</div>
         <div class='metric-detail'>{escape(description)}</div>
         </div>""",
         unsafe_allow_html=True,
@@ -444,18 +469,41 @@ def scene_udara_ui(kategori: str, nilai: float, tanggal: date) -> str:
       </div>"""
 
 
+# Colors identify distinct source categories; Go ≠ Gojek and the chart does not claim otherwise.
+WARNA_KENDARAAN = {
+    "Auto": "#254A3A",           # dark green
+    "Go Mini": "#68A376",        # green
+    "Go Sedan": "#96BF83",       # light green
+    "Bike": "#DD9568",           # warm orange
+    "Premier Sedan": "#917FAA",  # muted purple
+    "eBike": "#6097BF",          # blue
+    "Uber XL": "#D7B048",        # warm yellow
+}
+WARNA_KENDARAAN_LAIN = ["#3D7869", "#BC7B72", "#7C9284", "#BC9C63"]
+
+
+def warna_kendaraan(data: pd.DataFrame) -> dict[str, str]:
+    """Give unknown categories stable, distinct fallback colors too."""
+    result = dict(WARNA_KENDARAAN)
+    others = sorted({str(v) for v in data["kendaraan"].dropna()} - set(result))
+    for i, nama in enumerate(others):
+        result[nama] = WARNA_KENDARAAN_LAIN[i % len(WARNA_KENDARAAN_LAIN)]
+    return result
+
+
 def plot_style(fig, height=390, legend=True):
     fig.update_layout(
         template="plotly_white",
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#ffffff",
-        font=dict(family="Arial, sans-serif", color="#48534D", size=12),
-        margin=dict(l=12, r=20, t=48 if legend else 18, b=14),
+        font=dict(family="Arial, sans-serif", color="#365244", size=12),
+        margin=dict(l=18, r=23, t=48 if legend else 22, b=24),
         hovermode="x unified",
+        hoverlabel=dict(bgcolor="#FFFFFF", font_color="#254A3A"),
         legend=dict(orientation="h", y=1.11, x=0, title_text="") if legend else dict(visible=False),
-        xaxis=dict(showgrid=False, showline=True, linecolor="#D7E1EE", tickfont=dict(color="#5B6780")),
-        yaxis=dict(gridcolor="#E7EDF5", zeroline=False, tickfont=dict(color="#5B6780")),
+        xaxis=dict(showgrid=False, showline=True, linecolor="#D9E4D8", tickfont=dict(color="#53675B")),
+        yaxis=dict(gridcolor="#E8EEE7", zeroline=False, tickfont=dict(color="#53675B")),
     )
     return fig
 
@@ -467,10 +515,11 @@ st.markdown(r"""<style>
    Core: charcoal / warm-white / lime. One source of truth, no legacy patches.
    Do not restyle/hide Streamlit's native sidebar toggle or its toolbar.
    ════════════════════════════════════════════════════════════════════════ */
-:root{--ink:#141719;--ink2:#333b38;--muted:#67716c;--subtle:#89938d;
-  --bg:#f7f8f6;--paper:#fff;--line:#e4e9e4;--line-dark:#343f38;
-  --lime:#d1fa63;--lime-soft:#f1f7e7;--radius:20px;--s2:8px;--s3:12px;
-  --s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+:root{--ink:#192920;--ink2:#254A3A;--muted:#596B5F;--subtle:#7D8F80;
+  --bg:#F1F4EE;--paper:#fff;--line:#D9E4D8;--line-dark:#254A3A;
+  --lime:#C9E76B;--lime-soft:#EAF3DE;--positive:#39865B;--negative:#C8554F;
+  --radius:20px;--shadow:0 8px 24px rgba(34,66,43,.075),0 2px 5px rgba(34,66,43,.035);
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
 html,body,[data-testid="stAppViewContainer"]{background:var(--bg)!important;color:var(--ink)!important}
 [data-testid="stMainBlockContainer"]{max-width:1510px!important;padding:3.9rem clamp(1.05rem,3vw,3rem) 4rem!important}
 [data-testid="stMainBlockContainer"]>div{gap:.9rem}
@@ -508,8 +557,6 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 .ux-topbar-meta>span{font-size:.67rem;letter-spacing:.055em;font-weight:800;color:#647068;border:1px solid var(--line);border-radius:999px;padding:8px 11px;white-space:nowrap}
 .ux-topbar-meta .ux-data-status{background:#eef6df;border-color:#e0ecd0;color:#2b5835}
 .ux-topbar-meta .ux-data-status.demo{background:#faf4e7;border-color:#eee5cf;color:#73571e}
-.ux-provenance{display:flex;gap:11px;align-items:flex-start;margin:0 0 27px;padding:5px 0 0;color:#717b73;font-size:.75rem;line-height:1.5}
-.ux-provenance strong{font-size:.66rem;letter-spacing:.1em;white-space:nowrap;color:#626c64}
 /* Shared editorial section hierarchy across all pages. */
 .ux-section-head{display:flex;flex-direction:column;gap:6px;margin:47px 0 20px}
 .ux-section-index{display:block;color:#6a7b6a;font-size:.70rem;letter-spacing:.135em;font-weight:850;line-height:1.5}
@@ -536,7 +583,7 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 .ux-device-content{padding:25px 26px 26px}.ux-device-mini{font-size:.62rem;color:#8b958e;letter-spacing:.12em;font-weight:850}
 .ux-device-value{font-size:clamp(2.3rem,3.45vw,3.55rem);letter-spacing:-.068em;font-weight:900;line-height:1.1;margin:14px 0 20px}.ux-device-value span{display:block;margin-top:6px;font-size:.84rem;letter-spacing:0;color:#7b897e;font-weight:600}
 .ux-device-sep{height:1px;background:#e8eee9;margin-bottom:17px}.ux-device-legend,.ux-device-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#727c75;font-size:.78rem}.ux-device-legend b{font-weight:650}.ux-device-legend strong{font-size:1.16rem;color:var(--ink)}
-.ux-device-progress{height:11px;background:#ebf0ec;border-radius:30px;overflow:hidden;margin:14px 0 16px}.ux-device-progress span{display:block;width:62%;height:100%;background:#15191a;border-radius:30px}
+.ux-device-progress{height:11px;background:#ebf0ec;border-radius:30px;overflow:hidden;margin:14px 0 16px}.ux-device-progress span{display:block;width:62%;height:100%;background:#62A474;border-radius:30px}
 .ux-device-foot b{color:var(--ink)}
 .ux-float-label{position:absolute;z-index:3;right:7%;bottom:11%;background:var(--lime);color:#1d251e;font-size:.69rem;font-weight:900;letter-spacing:.08em;border-radius:12px;padding:12px 14px;transform:rotate(5deg);box-shadow:0 11px 22px #1b261522}.ux-float-label span{font-size:1.05rem;margin-left:10px}
 /* CTA row is a peer section, never overlaps hero radius. */
@@ -554,7 +601,7 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 .ux-guide-step b{font-size:.72rem;color:#467448;letter-spacing:.04em}.ux-guide-step strong{color:var(--ink);font-weight:760}
 /* All secondary pages share the same light editorial header. */
 .ux-page-hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:245px;margin:0 0 21px;border-radius:24px;border:1px solid var(--line);padding:32px clamp(25px,3.5vw,56px);background:#edf2ea}
-.ux-air{background:#eaf2ed}.ux-method{background:#f1f2ea}
+.ux-air{background:#E8F1E9}.ux-method{background:#EEF2E8}
 .ux-page-copy{position:relative;z-index:2;max-width:min(78%,840px);min-width:0}
 .ux-page-hero .ux-kicker{color:#667869}
 .ux-page-copy h1{font-size:clamp(2.4rem,3.75vw,4rem)!important;color:var(--ink)!important;line-height:1.08!important;letter-spacing:-.055em!important;margin:13px 0 12px!important;font-weight:880!important}
@@ -577,7 +624,7 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 .ux-source-stat{display:flex;align-items:center;gap:15px;border-top:1px solid var(--line);padding:15px 0;margin-top:auto}.ux-source-stat strong{font-size:1.86rem;letter-spacing:-.065em}.ux-source-stat span{font-size:.69rem;letter-spacing:.07em;color:#89938c;font-weight:780}
 .ux-source-foot{color:#6a786e;font-size:.78rem;line-height:1.5}
 .metric-visual{min-height:151px;padding:23px 23px 20px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;position:relative;overflow:hidden}
-.metric-visual.mint,.metric-visual.lilac,.metric-visual.peach{background:#fff}.metric-visual::after{display:none}
+.metric-visual::after{display:none}
 .metric-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.81rem;font-weight:720;color:#6f7c71}.metric-icon{color:#607968}
 .metric-number{font-size:clamp(1.6rem,2.65vw,2.65rem);font-weight:900;letter-spacing:-.055em;color:var(--ink);margin:18px 0 5px;line-height:1.12;white-space:normal;overflow-wrap:anywhere}
 .metric-detail{color:#8b958c;font-size:.78rem;line-height:1.5}
@@ -587,7 +634,7 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 .pill-note{background:#f0f5e9;border:1px solid #e3ebdd;color:#506053;border-radius:14px;padding:17px 19px;margin:17px 0;font-size:.87rem;line-height:1.66}
 .eyebrow,.method-section-label{font-size:.70rem;letter-spacing:.12em;color:#667a69;font-weight:850}
 .ux-booking-progress{padding:12px 0 18px;margin:6px 0 22px}.ux-booking-progress-caption{font-size:.9rem;line-height:1.55;color:#566058;margin:0 0 14px}.ux-booking-progress-caption strong{color:var(--ink);font-weight:850}
-.ux-booking-progress-track{background:#e9eee9;height:11px;border-radius:999px;overflow:hidden}.ux-booking-progress-fill{height:100%;border-radius:999px;display:block;background:#151719;transition:width .25s ease}
+.ux-booking-progress-track{background:#e9eee9;height:11px;border-radius:999px;overflow:hidden}.ux-booking-progress-fill{height:100%;border-radius:999px;display:block;background:linear-gradient(90deg,#43875D,#83BA77);transition:width .25s ease}
 .ux-context-board{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:275px;background:#e7f3e4;border:1px solid #d6e4d3;border-radius:20px;padding:26px}
 .ux-context-top{font-size:.69rem;font-weight:850;letter-spacing:.11em;color:#4a7052}
 .ux-context-mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#304637}.ux-context-mid svg{width:53px;height:53px;stroke-width:1.45}
@@ -649,6 +696,171 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
   color:#3b4740;flex:1}
 @media(max-width:650px){.ux-preview-notice{display:block;padding:18px 20px}
   .ux-preview-notice-label{display:block;margin-bottom:9px}}
+
+/* ───────────────── LARAS / UI refinement (Bang Eza review) ───────────────── */
+/* 60/30/10: sage canvas, deep-green brand, lime accent. Colors for data/status
+   remain semantic and are not interpreted as additional brand palettes. */
+/* Streamlit's own header becomes part of the sage palette; native buttons remain accessible. */
+header[data-testid="stHeader"]{background:rgba(241,244,238,.97)!important;border-bottom:1px solid #DEE8DC!important}
+header[data-testid="stHeader"] button,header[data-testid="stHeader"] svg{color:#254A3A!important}
+[data-testid="stMainBlockContainer"]{padding-top:3.2rem!important}
+[data-testid="stMainBlockContainer"]>div{gap:1.05rem}
+[data-testid="stVerticalBlockBorderWrapper"]>div{
+  background:#fff!important;border:1px solid var(--line)!important;
+  border-radius:var(--radius)!important;box-shadow:var(--shadow)!important;
+}
+.stButton button,.stDownloadButton button{
+  min-height:48px!important;box-shadow:0 3px 9px rgba(28,65,39,.08)!important;
+  transition:transform .20s ease,box-shadow .20s ease,background .20s ease,border-color .20s ease!important;
+}
+.stButton button[kind="primary"],.stDownloadButton button[kind="primary"]{
+  background:var(--ink2)!important;border-color:var(--ink2)!important;color:#fff!important;
+}
+.stButton button:not([kind="primary"]),.stDownloadButton button:not([kind="primary"]){
+  background:#fff!important;border:1px solid #CEDDCE!important;color:var(--ink2)!important;
+}
+.stButton button:hover,.stDownloadButton button:hover{
+  transform:translateY(-3px);box-shadow:0 9px 18px rgba(30,70,43,.16)!important;
+  filter:none!important;
+}
+.stButton button:active,.stDownloadButton button:active{transform:translateY(-1px)}
+.stButton button:focus-visible,.stDownloadButton button:focus-visible{
+  outline:3px solid var(--lime)!important;outline-offset:3px!important;
+}
+section[data-testid="stSidebar"]{background:#F9FBF7!important}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:2.25rem!important}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
+  background:var(--ink2)!important;border-color:var(--ink2)!important;color:#fff!important;
+}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover{
+  background:#EAF3DE!important;border-color:#D2E4CF!important;
+}
+.ux-sidebar-brand{padding:4px 6px 18px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.ux-laras-sidebar-expansion{font-size:.83rem;line-height:1.55;color:var(--ink2);max-width:240px}
+.ux-sidebar-brand small{font-size:.68rem;color:#697D6D;letter-spacing:.09em;font-weight:800}
+.ux-topbar{padding:3px 0 20px;margin-bottom:12px;border-bottom-color:#D7E3D5}
+.ux-topbar .ux-wordmark{font-size:1.78rem;color:var(--ink2);letter-spacing:-.075em}
+.ux-brand-subtitle{font-size:.72rem;color:#536F59;letter-spacing:.105em}
+.ux-topbar-meta>span{background:#fff;color:#43624A;border-color:#DCE7D9}
+.ux-topbar-meta .ux-data-status{background:var(--lime-soft);color:#355F42}
+/* Home/back CTA is a native button that works regardless of the sidebar state. */
+.st-key-back_home button{
+  min-height:42px!important;background:#E6F1DF!important;border-color:#C6DABB!important;
+  color:var(--ink2)!important;justify-content:flex-start!important;padding:9px 18px!important;
+  font-weight:850!important;
+}
+.ux-home-hero,.ux-discover-band,.ux-page-hero,.ux-journey,.ux-method-identity{
+  box-shadow:var(--shadow);
+}
+.ux-page-hero{margin:9px 0 29px;min-height:275px;padding-top:42px;padding-bottom:42px}
+.ux-page-copy h1{margin:21px 0 19px!important}
+.ux-page-copy p{line-height:1.75}
+.ux-page-foot{margin-top:26px}
+.ux-discover-band{margin-top:43px;background:#fff}
+.ux-discover-guide{padding:clamp(30px,3.5vw,48px)}
+.ux-guide-step{font-size:.96rem;gap:20px;padding:17px 0}
+.ux-discover-guide h3{font-size:1.4rem!important;margin:15px 0 25px!important}
+.ux-discover-copy h2 em{color:#3E794D}
+.ux-route-card,.ux-source-card,.equal-panel,.method-fact,.method-intro,.info-visual,
+.ux-context-board,.ux-process-screen,.metric-visual{
+  box-shadow:var(--shadow);border-color:var(--line);
+}
+.ux-route-card{margin-bottom:16px;min-height:300px;padding:29px 30px 26px;
+  transition:transform .20s ease,box-shadow .20s ease,border-color .20s ease}
+.ux-route-card:hover{transform:translateY(-4px);box-shadow:0 15px 31px rgba(33,72,42,.14);border-color:#ACCDB2}
+.ux-route-card h3{font-size:1.43rem!important;margin:6px 0 13px!important}
+.ux-route-card p{font-size:.96rem;line-height:1.7}
+.ux-route-note{font-size:.8rem;padding-top:24px;color:#55715D}
+.ux-section-head{gap:9px;margin:52px 0 26px}
+.ux-section-head h2{font-size:clamp(1.95rem,2.55vw,2.6rem)!important}
+.ux-section-head p{font-size:1rem;color:#536B5B}
+/* Strong headline > description, while the numeric KPI remains the main datum. */
+.metric-visual{min-height:181px;padding:25px 25px 23px;background:#fff!important;
+  display:flex;flex-direction:column;gap:0;transition:transform .20s ease,box-shadow .20s ease}
+.metric-visual:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(33,72,42,.12)}
+.metric-top{font-size:1rem;font-weight:850;color:#31513E;align-items:flex-start;line-height:1.35;gap:13px}
+.metric-top>span:first-child{max-width:calc(100% - 42px)}
+.metric-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;
+  color:var(--ink2);background:#EDF4E9;border:1px solid #DDEADD}
+.metric-number{font-size:clamp(1.9rem,2.65vw,2.7rem);font-weight:900;
+  color:var(--ink);margin:19px 0 9px;line-height:1.12;letter-spacing:-.055em;
+  overflow-wrap:normal;word-break:normal}
+.metric-unit{display:inline-block;font-size:.52em;letter-spacing:-.015em;margin-left:6px;vertical-align:baseline}
+.metric-detail{font-size:.83rem;color:#64796A;line-height:1.6;margin-top:auto}
+.metric-visual.positive{border-top:4px solid var(--positive);padding-top:22px}
+.metric-visual.positive .metric-icon{background:#E5F3E8;color:var(--positive)}
+.metric-visual.negative{border-top:4px solid var(--negative);padding-top:22px}
+.metric-visual.negative .metric-icon{background:#FCEDEB;color:var(--negative)}
+.metric-visual.positive .metric-number{color:#2E7B4F}
+.metric-visual.negative .metric-number{color:#B74C47}
+.metric-visual.soft .metric-icon{background:#EDF1E5}
+.metric-gauge{display:grid;place-items:center;position:relative;width:46px;height:46px;flex:none;color:var(--positive)}
+.metric-gauge svg:first-child{width:46px;height:46px}
+.metric-gauge .gauge-track,.metric-gauge .gauge-fill{fill:none;stroke-width:6}
+.metric-gauge .gauge-track{stroke:#E3EEE3}
+.metric-gauge .gauge-fill{stroke:var(--positive);stroke-linecap:round}
+.metric-gauge svg:last-child{position:absolute;inset:14px;width:18px;height:18px}
+.panel-heading{align-items:flex-start;gap:14px;margin:11px 0 21px}
+.panel-heading h3{font-size:1.27rem!important;font-weight:850!important;line-height:1.3!important}
+.panel-heading p{font-size:.88rem;line-height:1.6;margin-top:8px;color:#617363}
+.panel-icon{width:48px;height:48px;border-color:#D3E4D0;background:#EBF4E8}
+.ux-booking-progress-caption{font-size:1rem;color:#4D6656}
+.ux-booking-progress-caption strong{color:#347F51}
+.ux-booking-progress-track{height:13px;background:#DDEBDD}
+.ux-booking-progress{padding-bottom:26px;margin-bottom:28px}
+/* Labels and inputs remain readable in Streamlit's dark and light themes. */
+[data-testid="stDateInput"] label,[data-testid="stDateInput"] label p{
+  color:var(--ink2)!important;font-size:.94rem!important;font-weight:800!important;
+  opacity:1!important;
+}
+[data-testid="stDateInput"] [data-baseweb="input"]{
+  border:1px solid #C4D8C5!important;background:#fff!important;border-radius:13px!important;
+  box-shadow:0 3px 9px rgba(30,65,38,.045)!important;
+}
+[data-testid="stDateInput"] input{color:#233E2D!important;background:#fff!important;
+  -webkit-text-fill-color:#233E2D!important;font-weight:650!important}
+[data-testid="stDateInput"] button{color:#254A3A!important;background:#fff!important}
+[data-testid="stPlotlyChart"]{padding:18px 18px 15px;border-color:var(--line);box-shadow:var(--shadow)}
+[data-testid="stRadio"] label,[data-testid="stRadio"] p{color:var(--ink2)!important;font-weight:750!important}
+.ux-context-board{background:#E8F2E5;border-color:#D6E7D2;min-height:300px}
+.ux-context-top,.ux-context-foot{color:#426B4C}
+.ux-context-tags span{border-color:#CCDCC8}
+.info-visual{padding:25px 26px;margin:14px 0;border-color:var(--line)}
+.info-visual b{font-size:1.1rem;color:var(--ink2)}
+.info-visual p{font-size:.94rem;color:#576B5C}
+.pill-note{background:#EAF2E5;border-color:#D6E6D4;color:#425D48}
+/* Keep the disclaimer distinct and off the decorative skyline. */
+.ux-air-scene{border-color:#D2E2D5;box-shadow:var(--shadow);padding-bottom:66px}
+.ux-air-skyline{bottom:44px;height:92px;opacity:.13}
+.ux-air-disclaimer{left:20px;right:20px;bottom:13px;width:fit-content;max-width:calc(100% - 40px);
+  background:rgba(255,255,255,.88);color:#355A43;border:1px solid #EDF5ED;
+  border-radius:9px;padding:7px 10px;font-size:.73rem;font-weight:750;line-height:1.4}
+.ux-air-data{margin-top:68px}
+/* Useful visual focus for the selected distribution type. */
+.ux-chart-description{font-size:.84rem;color:#5B705E;margin:3px 0 8px;line-height:1.65}
+@media(max-width:850px){
+  .ux-page-hero{min-height:245px}
+  .ux-route-card{min-height:270px}
+  .metric-number{font-size:clamp(1.85rem,3.9vw,2.5rem)}
+}
+@media(max-width:590px){
+  [data-testid="stMainBlockContainer"]{padding:3.5rem .9rem 2.7rem!important}
+  .ux-topbar{flex-wrap:wrap;gap:12px}
+  .ux-topbar-meta{justify-content:flex-start}
+  .ux-topbar .ux-wordmark{font-size:1.6rem}
+  .ux-page-hero{padding:27px 24px;margin-bottom:25px}
+  .ux-page-copy h1{font-size:2.2rem!important}
+  .metric-visual{min-height:155px}
+  .metric-number{font-size:2.15rem}
+  .ux-air-scene{height:370px}
+  .ux-air-data{margin-top:75px}
+  .ux-air-disclaimer{font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .stButton button,.stDownloadButton button,.ux-route-card,.metric-visual{transition:none!important}
+  .stButton button:hover,.stDownloadButton button:hover,.ux-route-card:hover,.metric-visual:hover{transform:none!important}
+}
+
 </style>""", unsafe_allow_html=True)
 
 # ---------------- SIDEBAR ----------------
@@ -664,7 +876,6 @@ if st.session_state.get("navigasi_halaman") not in {item[0] for item in MENU}:
     st.session_state["navigasi_halaman"] = MENU[0][0]
 
 st.sidebar.markdown("""<div class='ux-sidebar-brand'><span class='ux-brand-copy'>
-<strong class='ux-wordmark'>LARAS</strong>
 <span class='ux-laras-sidebar-expansion'>Layanan Analitik Reservasi dan Atmosfer</span>
 <small>STUDI DELHI NCR · 2024</small>
 </span></div>""", unsafe_allow_html=True)
@@ -690,28 +901,29 @@ MODE = jenis_sumber_data()
 if MODE == "postgresql":
     mode_label = "DATA WAREHOUSE AKTIF"
     mode_class = ""
-    source_desc = "KPI dan grafik membaca PostgreSQL hasil ETL."
 elif MODE == "snapshot":
     mode_label = "SNAPSHOT DW 2024"
     mode_class = ""
-    source_desc = "Ekspor agregat PostgreSQL tahun 2024: seluruh 10.000 booking dan seri PM2.5 harian CPCB ITO Delhi (364 hari valid). Data historis, bukan koneksi live."
 else:
     mode_label = "DATA BELUM TERHUBUNG"
     mode_class = "demo"
-    source_desc = "Tidak ditemukan koneksi PostgreSQL atau folder data snapshot."
 
-# Only one navigation system: Streamlit's native sidebar, with its native toggle.
-# The topbar is informational (wordmark, year, data source), not a second menu.
+# The brand lives in the topbar; the sidebar keeps its native accessible toggle.
 st.markdown(
     f"""<header class='ux-topbar'>
       <div class='ux-brand'><strong class='ux-wordmark'>LARAS</strong>
         <span class='ux-brand-subtitle'>BOOKING &amp; KUALITAS UDARA</span></div>
       <div class='ux-topbar-meta'><span>DELHI NCR / 2024</span>
         <span class='ux-data-status {escape(mode_class)}'>{escape(mode_label)}</span></div>
-    </header>
-    <div class='ux-provenance'><strong>SUMBER DATA</strong><span>{escape(source_desc)}</span></div>""",
+    </header>""",
     unsafe_allow_html=True,
 )
+# Visible navigation for users who closed the sidebar. Do not fake HTML buttons.
+if halaman != "Beranda / Kenali Data":
+    st.button(
+        "← Kembali ke Beranda", key="back_home", type="secondary",
+        on_click=pindah_halaman, args=("Beranda / Kenali Data",),
+    )
 if MODE == "none":
     st.warning("Data belum tersedia. Periksa koneksi PostgreSQL atau berkas snapshot pada folder data/.")
 
@@ -770,9 +982,9 @@ if halaman == "Beranda / Kenali Data":
         with m1:
             metric_box("Booking sampel", rupiah_integer(rk["total"]), "car", "Data booking publik 2024")
         with m2:
-            metric_box("Hari pengukuran", rupiah_integer(len(uh)), "calendar", "Tanggal dengan data PM2.5" if MODE in ("postgresql", "snapshot") else "Tanggal PM2.5 tersedia", "lilac")
+            metric_box("Hari pengukuran", rupiah_integer(len(uh)), "calendar", "Tanggal dengan data PM2.5" if MODE in ("postgresql", "snapshot") else "Tanggal PM2.5 tersedia", "soft")
         with m3:
-            metric_box("Rata-rata PM2.5 harian", f"{bilangan(uh['pm25'].mean())} µg/m³" if not uh.empty else "–", "cloud", "Seri CPCB ITO Delhi" if MODE in ("postgresql", "snapshot") else "Seri data tidak tersedia", "mint")
+            metric_box("Rata-rata PM2.5 harian", f"{bilangan(uh['pm25'].mean())} µg/m³" if not uh.empty else "–", "cloud", "Seri CPCB ITO Delhi" if MODE in ("postgresql", "snapshot") else "Seri data tidak tersedia")
     except Exception:
         st.info("Ringkasan data belum dapat dimuat. Periksa sumber data.")
 
@@ -812,11 +1024,11 @@ elif halaman == "Overview Booking":
         with k1:
             metric_box("Total Booking", rupiah_integer(total), "car", "Dalam periode terpilih")
         with k2:
-            metric_box("Booking Selesai", rupiah_integer(selesai), "check", "Perjalanan terselesaikan", "mint")
+            metric_box("Booking Selesai", rupiah_integer(selesai), "check", "Perjalanan terselesaikan", "positive")
         with k3:
-            metric_box("Tidak Selesai", rupiah_integer(tidak), "alert", "Semua status selain selesai", "peach")
+            metric_box("Tidak Selesai", rupiah_integer(tidak), "alert", "Semua status selain selesai", "negative")
         with k4:
-            metric_box("Tingkat Penyelesaian", f"{bilangan(pct)}%", "chart", "Booking selesai ÷ total", "lilac")
+            metric_box("Tingkat Penyelesaian", f"{bilangan(pct)}%", "chart", "Booking selesai ÷ total", "positive", progress=pct)
         # Persentase dinamis: lebar isi bar mengikuti rasio booking selesai pada filter aktif.
         lebar_progress = max(0.0, min(100.0, pct))
         st.markdown(
@@ -841,7 +1053,7 @@ elif halaman == "Overview Booking":
                     trend,
                     x="tanggal",
                     y=["total_booking", "booking_selesai"],
-                    color_discrete_map={"total_booking": "#6b7d96", "booking_selesai": "#1a8a66"},
+                    color_discrete_map={"total_booking": "#597665", "booking_selesai": "#39865B"},
                     labels={"tanggal": "Tanggal", "value": "Jumlah Booking", "variable": "Status"},
                 )
                 fig.for_each_trace(lambda t: t.update(name="Total Booking" if t.name == "total_booking" else "Booking Selesai", line=dict(width=3 if t.name == "booking_selesai" else 2.4)))
@@ -871,7 +1083,7 @@ elif halaman == "Overview Booking":
                     y="alasan",
                     color="jenis_alasan",
                     orientation="h",
-                    color_discrete_sequence=["#191d1b", "#4d9877", "#9ac3ad", "#aebcb1"],
+                    color_discrete_sequence=["#254A3A", "#5C9E73", "#B0CB94", "#D1A664"],
                     labels={"jumlah": "Jumlah Booking", "alasan": "Alasan", "jenis_alasan": "Kategori"},
                 )
                 figa.update_layout(yaxis={"categoryorder": "total ascending", "title": ""}, bargap=.24)
@@ -887,13 +1099,55 @@ elif halaman == "Overview Booking":
         with cb:
             panel_head("car", "Jenis Kendaraan", "Distribusi total booking per jenis kendaraan.")
             if not kendaraan.empty:
-                figv = px.bar(kendaraan, x="kendaraan", y="jumlah", text="jumlah", color_discrete_sequence=["#3e9c7f"], labels={"kendaraan": "Jenis Kendaraan", "jumlah": "Jumlah Booking"})
-                figv.update_traces(textposition="outside", cliponaxis=False)
-                plot_style(figv, 345, False)
-                st.plotly_chart(figv, use_container_width=True)
+                mode_grafik = st.radio(
+                    "Tampilan grafik kendaraan", ["Donut", "Batang"],
+                    horizontal=True, key="jenis_kendaraan_view",
+                )
+                warna = warna_kendaraan(kendaraan)
+                if mode_grafik == "Donut":
+                    figv = px.pie(
+                        kendaraan, names="kendaraan", values="jumlah", color="kendaraan",
+                        color_discrete_map=warna, hole=0.58,
+                    )
+                    figv.update_traces(
+                        sort=False, textinfo="none",
+                        marker=dict(line=dict(color="#FFFFFF", width=2.5)),
+                        hovertemplate="<b>%{label}</b><br>%{value:,.0f} booking<br>%{percent}<extra></extra>",
+                    )
+                    plot_style(figv, 470, False)
+                    figv.update_layout(
+                        hovermode="closest", showlegend=True,
+                        margin=dict(l=12, r=12, t=16, b=98),
+                        legend=dict(orientation="h", y=-0.11, x=0.01, xanchor="left",
+                                    title_text="", font=dict(size=11, color="#365244")),
+                        annotations=[dict(text=f"<b>{rupiah_integer(int(kendaraan['jumlah'].sum()))}</b>"
+                                          "<br><span style='font-size:11px'>booking</span>",
+                                          x=0.5, y=0.5, font=dict(size=21, color="#254A3A"),
+                                          showarrow=False)],
+                    )
+                    st.plotly_chart(figv, use_container_width=True)
+                    st.caption("Donut menunjukkan proporsi kategori terhadap total kendaraan tercatat.")
+                else:
+                    # Horizontal bars keep long vehicle names and values legible.
+                    figv = px.bar(
+                        kendaraan, x="jumlah", y="kendaraan", text="jumlah",
+                        color="kendaraan", color_discrete_map=warna,
+                        orientation="h", labels={"kendaraan": "Jenis Kendaraan", "jumlah": "Jumlah Booking"},
+                    )
+                    figv.update_traces(textposition="outside", cliponaxis=False,
+                                       hovertemplate="%{y}: %{x:,.0f} booking<extra></extra>")
+                    plot_style(figv, 470, False)
+                    figv.update_layout(
+                        showlegend=False,
+                        margin=dict(l=16, r=35, t=18, b=35),
+                        yaxis=dict(categoryorder="total ascending", title_text=""),
+                        xaxis=dict(title_text="Jumlah Booking", range=[0, float(kendaraan["jumlah"].max()) * 1.20]),
+                    )
+                    st.plotly_chart(figv, use_container_width=True)
+                    st.caption("Batang memudahkan perbandingan jumlah antarkategori.")
             else:
                 st.info("Tidak ada data kendaraan.")
-            st.markdown("<div class='pill-note'>Distribusi memperlihatkan jenis kendaraan yang tercatat dalam booking pada periode terpilih.</div>", unsafe_allow_html=True)
+            st.markdown("<div class='pill-note'>Warna membedakan jenis kendaraan; grafik memakai angka asli dari periode terpilih.</div>", unsafe_allow_html=True)
 
         with st.expander("Rincian alasan dan unduh CSV"):
             st.dataframe(alasan, use_container_width=True, hide_index=True)
@@ -938,9 +1192,9 @@ elif halaman == "Analisis Kualitas Udara":
             peak = udara.loc[udara["pm25"].idxmax()]
             a, b, c = st.columns(3, gap="small")
             with a:
-                metric_box("Rata-rata PM2.5 harian", f"{bilangan(rata)} µg/m³", "cloud", "Rata-rata dari rerata harian", "mint")
+                metric_box("Rata-rata PM2.5 harian", f"{bilangan(rata)} µg/m³", "cloud", "Rata-rata dari rerata harian")
             with b:
-                metric_box("PM2.5 harian tertinggi", f"{bilangan(puncak)} µg/m³", "chart", peak["tanggal"].strftime("%d-%m-%Y"), "lilac")
+                metric_box("PM2.5 harian tertinggi", f"{bilangan(puncak)} µg/m³", "chart", peak["tanggal"].strftime("%d-%m-%Y"), "soft")
             with c:
                 metric_box("Hari dengan data PM2.5", rupiah_integer(len(udara)), "calendar", "Hari dengan pembacaan valid" if MODE in ("postgresql", "snapshot") else "Data tidak tersedia")
 
@@ -948,13 +1202,13 @@ elif halaman == "Analisis Kualitas Udara":
             p1, p2 = st.columns([1.8, 1], gap="medium")
             with p1:
                 panel_head("chart", "Grafik Konsentrasi Harian", "Rata-rata PM2.5 harian pada periode aktif." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
-                fig = px.line(udara, x="tanggal", y="pm25", color_discrete_sequence=["#248a80"], labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"})
+                fig = px.line(udara, x="tanggal", y="pm25", color_discrete_sequence=["#39865B"], labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"})
                 fig.update_traces(line=dict(width=2.8))
                 plot_style(fig, 410, False)
                 st.plotly_chart(fig, use_container_width=True)
             with p2:
                 panel_head("cloud", "Sorotan Periode", "Pengamatan deskriptif dari data terpilih.")
-                st.markdown(f"""<div class='ux-context-board' style='min-height:152px;height:152px;padding:20px;background:#e0eff0;border-color:#d2e6e6;'><div class='ux-context-top'>STASIUN PEMANTAUAN / ITO DELHI</div>
+                st.markdown(f"""<div class='ux-context-board' style='min-height:152px;height:152px;padding:20px;'><div class='ux-context-top'>STASIUN PEMANTAUAN / ITO DELHI</div>
                      <div class='ux-context-mid' style='justify-content:flex-start;gap:14px;'><span>{ikon_svg('cloud',48)}</span><span class='connector'></span><span>{ikon_svg('chart',48)}</span></div></div>""", unsafe_allow_html=True)
                 st.markdown(f"<div class='info-visual'><b>Hari dengan konsentrasi tertinggi</b><p>{peak['tanggal'].strftime('%d-%m-%Y')} · {bilangan(puncak)} µg/m³</p></div>", unsafe_allow_html=True)
                 minimum = float(udara["pm25"].min())
@@ -986,12 +1240,12 @@ elif halaman == "Analisis Kualitas Udara":
                 x1, x2 = st.columns(2, gap="medium")
                 with x1:
                     panel_head("car", "Booking Tidak Selesai", "Jumlah booking tidak selesai per hari.")
-                    f1 = px.line(gabung, x="tanggal", y="booking_tidak_selesai", labels={"tanggal": "Tanggal", "booking_tidak_selesai": "Booking Tidak Selesai"}, color_discrete_sequence=["#202b24"])
+                    f1 = px.line(gabung, x="tanggal", y="booking_tidak_selesai", labels={"tanggal": "Tanggal", "booking_tidak_selesai": "Booking Tidak Selesai"}, color_discrete_sequence=["#C8554F"])
                     plot_style(f1, 340, False)
                     st.plotly_chart(f1, use_container_width=True)
                 with x2:
                     panel_head("cloud", "Rata-rata PM2.5", "Konsentrasi PM2.5 harian dari stasiun ITO." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
-                    f2 = px.line(gabung, x="tanggal", y="pm25", labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"}, color_discrete_sequence=["#248a80"])
+                    f2 = px.line(gabung, x="tanggal", y="pm25", labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"}, color_discrete_sequence=["#39865B"])
                     plot_style(f2, 340, False)
                     st.plotly_chart(f2, use_container_width=True)
                 st.markdown("<div class='pill-note'>Dua grafik memakai skala berbeda. Kemiripan pola tidak menunjukkan polusi menyebabkan booking gagal. Dataset booking merupakan sampel dan pemantauan udara hanya dari satu stasiun.</div>", unsafe_allow_html=True)
@@ -1071,7 +1325,7 @@ elif halaman == "Tentang Data & Metodologi":
          <h3>Data yang terstruktur, analisis yang transparan.</h3>
          <p>Dashboard membaca tabel fakta dan dimensi yang sudah diolah.
          Pengguna dapat menelusuri angka pada KPI melalui grafik dan tabel pendukung.</p>
-         <p style='font-size:.82rem;color:#7a8797'>Data historis 2024 · Bukan layanan pemantauan langsung.</p>
+         <p style='font-size:.82rem;color:#667B6A'>Data historis 2024 · Bukan layanan pemantauan langsung.</p>
          </div>""", unsafe_allow_html=True)
     with process_r:
         st.markdown("""<div class='ux-process-screen'><div class='ux-screenbar'><span></span><span></span><span></span><b>WAREHOUSE / MODEL</b></div>
