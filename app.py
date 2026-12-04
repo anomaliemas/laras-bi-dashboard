@@ -237,6 +237,7 @@ def filter_periode(identitas: str, judul: str) -> tuple[date, date]:
         value=(AWAL_2024, AKHIR_2024),
         min_value=AWAL_2024,
         max_value=AKHIR_2024,
+        format="DD/MM/YYYY",
         key=f"{identitas}_pilihan",
     )
     if isinstance(tanggal, (list, tuple)) and len(tanggal) == 2:
@@ -491,37 +492,39 @@ def warna_kendaraan(data: pd.DataFrame) -> dict[str, str]:
     return result
 
 
-def plot_style(fig, height=390, legend=True):
-    """Shared high-contrast Plotly style (axis titles, ticks and legend)."""
-    # Axis titles require their *own* font: relying on template/theme inheritance
-    # made them almost invisible even though the tick numbers stayed readable.
-    has_x_title = bool(fig.layout.xaxis.title.text)
-    has_y_title = bool(fig.layout.yaxis.title.text)
-    axis_title_font = dict(family="Arial, sans-serif", size=15, color="#254A3A")
-    tick_font = dict(family="Arial, sans-serif", size=12, color="#425A49")
+def plot_style(fig, height=390, legend=True, unit_label: str = ""):
+    """Consistent Plotly design: no tiny/clipped vertical axis titles.
+
+    The panel heading supplies the chart meaning; a horizontal unit tag (when
+    requested) supplies units. Axis ticks remain visible and high contrast.
+    """
     fig.update_layout(
         template="plotly_white",
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#FFFFFF",
-        font=dict(family="Arial, sans-serif", color="#254A3A", size=13),
-        # Give the bold axis titles enough room on desktop and narrow screens.
-        margin=dict(l=64 if has_y_title else 28, r=28,
-                    t=56 if legend else 28, b=62 if has_x_title else 32),
+        font=dict(family="Arial, sans-serif", color="#263F30", size=13),
+        margin=dict(l=54, r=24, t=65 if legend else 42, b=45),
         hovermode="x unified",
-        hoverlabel=dict(bgcolor="#FFFFFF", font_color="#254A3A"),
-        legend=(dict(orientation="h", y=1.11, x=0, title_text="",
-                     font=dict(color="#365244", size=12))
+        hoverlabel=dict(bgcolor="#FFFFFF", font=dict(color="#254A3A", size=13)),
+        legend=(dict(orientation="h", y=1.19, x=0, xanchor="left",
+                     title_text="", font=dict(color="#355442", size=12))
                 if legend else dict(visible=False)),
-        xaxis=dict(showgrid=False, showline=True, linecolor="#CEDBCB",
-                   tickfont=tick_font,
-                   title=dict(font=axis_title_font, standoff=18),
+        # Titles are deliberately not printed against the plot frame. Their
+        # information appears in panel_head and the unit label above the plot.
+        xaxis=dict(title_text=None, showgrid=False, showline=True,
+                   linecolor="#DCE5DC", ticks="outside", ticklen=4,
+                   tickcolor="#CADACB", tickfont=dict(size=12, color="#526858"),
                    automargin=True),
-        yaxis=dict(gridcolor="#E8EEE7", zeroline=False,
-                   tickfont=tick_font,
-                   title=dict(font=axis_title_font, standoff=19),
-                   automargin=True),
+        yaxis=dict(title_text=None, gridcolor="#E8EEE8", zeroline=False,
+                   tickfont=dict(size=12, color="#526858"), automargin=True),
     )
+    if unit_label:
+        fig.add_annotation(
+            x=0, y=1.09, xref="paper", yref="paper", text=unit_label,
+            showarrow=False, xanchor="left", yanchor="bottom",
+            font=dict(family="Arial, sans-serif", size=11, color="#436D4E"),
+        )
     return fig
 
 
@@ -529,7 +532,7 @@ st.markdown(r"""<style>
 
 /* ════════════════════════════════════════════════════════════════════════
    LARAS • Unified product design system
-   Core: charcoal / warm-white / lime. One source of truth, no legacy patches.
+   Core: forest / sage / lime, with green and red only for data status.
    Do not restyle/hide Streamlit's native sidebar toggle or its toolbar.
    ════════════════════════════════════════════════════════════════════════ */
 :root{--ink:#192920;--ink2:#254A3A;--muted:#596B5F;--subtle:#7D8F80;
@@ -714,185 +717,209 @@ section[data-testid="stSidebar"] hr{border-color:var(--line)!important;margin:19
 @media(max-width:650px){.ux-preview-notice{display:block;padding:18px 20px}
   .ux-preview-notice-label{display:block;margin-bottom:9px}}
 
-/* ───────────────── LARAS / UI refinement (Bang Eza review) ───────────────── */
-/* 60/30/10: sage canvas, deep-green brand, lime accent. Colors for data/status
-   remain semantic and are not interpreted as additional brand palettes. */
-/* Streamlit's own header becomes part of the sage palette; native buttons remain accessible. */
-header[data-testid="stHeader"]{background:rgba(241,244,238,.97)!important;border-bottom:1px solid #DEE8DC!important}
+/* ═══════════ LARAS Visual System v4 · consistent component finish ═══════════
+   Surface 60% sage, brand 30% pine, highlight 10% lime.
+   Status red/green and multi-series chart colors are data semantics only. */
+* {box-sizing:border-box}
+html,body,[data-testid="stAppViewContainer"]{background:#F2F5EF!important;color:#21382B!important}
+[data-testid="stMainBlockContainer"]{padding-top:3.4rem!important}
+[data-testid="stMainBlockContainer"]>div{gap:1rem}
+header[data-testid="stHeader"]{background:rgba(242,245,239,.97)!important;border-bottom:1px solid #DDE7DC!important}
 header[data-testid="stHeader"] button,header[data-testid="stHeader"] svg{color:#254A3A!important}
-[data-testid="stMainBlockContainer"]{padding-top:3.2rem!important}
-[data-testid="stMainBlockContainer"]>div{gap:1.05rem}
-[data-testid="stVerticalBlockBorderWrapper"]>div{
-  background:#fff!important;border:1px solid var(--line)!important;
-  border-radius:var(--radius)!important;box-shadow:var(--shadow)!important;
-}
-.stButton button,.stDownloadButton button{
-  min-height:48px!important;box-shadow:0 3px 9px rgba(28,65,39,.08)!important;
-  transition:transform .20s ease,box-shadow .20s ease,background .20s ease,border-color .20s ease!important;
-}
-.stButton button[kind="primary"],.stDownloadButton button[kind="primary"]{
-  background:var(--ink2)!important;border-color:var(--ink2)!important;color:#fff!important;
-}
-.stButton button:not([kind="primary"]),.stDownloadButton button:not([kind="primary"]){
-  background:#fff!important;border:1px solid #CEDDCE!important;color:var(--ink2)!important;
-}
-.stButton button:hover,.stDownloadButton button:hover{
-  transform:translateY(-3px);box-shadow:0 9px 18px rgba(30,70,43,.16)!important;
-  filter:none!important;
-}
-.stButton button:active,.stDownloadButton button:active{transform:translateY(-1px)}
-.stButton button:focus-visible,.stDownloadButton button:focus-visible{
-  outline:3px solid var(--lime)!important;outline-offset:3px!important;
-}
-section[data-testid="stSidebar"]{background:#F9FBF7!important}
-section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:2.25rem!important}
-section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
-  background:var(--ink2)!important;border-color:var(--ink2)!important;color:#fff!important;
-}
-section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover{
-  background:#EAF3DE!important;border-color:#D2E4CF!important;
-}
-.ux-sidebar-brand{padding:4px 6px 18px;margin:0 0 12px;border-bottom:1px solid var(--line)}
-.ux-laras-sidebar-expansion{font-size:.83rem;line-height:1.55;color:var(--ink2);max-width:240px}
-.ux-sidebar-brand small{font-size:.68rem;color:#697D6D;letter-spacing:.09em;font-weight:800}
-.ux-topbar{padding:3px 0 20px;margin-bottom:12px;border-bottom-color:#D7E3D5}
-.ux-topbar .ux-wordmark{font-size:1.78rem;color:var(--ink2);letter-spacing:-.075em}
-.ux-brand-subtitle{font-size:.72rem;color:#536F59;letter-spacing:.105em}
-.ux-topbar-meta>span{background:#fff;color:#43624A;border-color:#DCE7D9}
-.ux-topbar-meta .ux-data-status{background:var(--lime-soft);color:#355F42}
-/* Home/back CTA is a native button that works regardless of the sidebar state. */
-.st-key-back_home button{
-  min-height:42px!important;background:#E6F1DF!important;border-color:#C6DABB!important;
-  color:var(--ink2)!important;justify-content:flex-start!important;padding:9px 18px!important;
-  font-weight:850!important;
-}
-.ux-home-hero,.ux-discover-band,.ux-page-hero,.ux-journey,.ux-method-identity{
-  box-shadow:var(--shadow);
-}
-.ux-page-hero{margin:9px 0 29px;min-height:275px;padding-top:42px;padding-bottom:42px}
-.ux-page-copy h1{margin:21px 0 19px!important}
-.ux-page-copy p{line-height:1.75}
-.ux-page-foot{margin-top:26px}
-.ux-discover-band{margin-top:43px;background:#fff}
-.ux-discover-guide{padding:clamp(30px,3.5vw,48px)}
-.ux-guide-step{font-size:.96rem;gap:20px;padding:17px 0}
-.ux-discover-guide h3{font-size:1.4rem!important;margin:15px 0 25px!important}
-.ux-discover-copy h2 em{color:#3E794D}
+section[data-testid="stSidebar"]{background:#FCFDFB!important}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:2.4rem!important}
+.ux-sidebar-brand{padding:5px 6px 17px;border-bottom:1px solid #DDE6DA;margin-bottom:18px}
+.ux-laras-sidebar-expansion{font-size:.84rem;font-weight:680;line-height:1.6;color:#315440;max-width:250px}
+.ux-sidebar-brand small{color:#4E6953!important}
+.ux-topbar{padding:3px 0 20px;margin-bottom:14px;border-bottom:1px solid #D9E4D7}
+.ux-topbar .ux-wordmark{font-size:1.85rem;color:#254A3A;letter-spacing:-.075em}
+.ux-brand-subtitle{color:#56745C;font-size:.71rem;font-weight:800}
+.ux-topbar-meta>span{background:#FFF;border-color:#D9E4D8;color:#416549}
+.ux-topbar-meta .ux-data-status{background:#E5F0DF;border-color:#D2E4CA;color:#28583A}
+.ux-section-head{gap:9px;margin:50px 0 24px}
+.ux-section-head h2{font-size:clamp(1.95rem,2.5vw,2.65rem)!important}
+.ux-section-head p{font-size:1rem;color:#506A58;line-height:1.65}
+.ux-page-hero{margin:7px 0 28px;padding-top:43px;padding-bottom:43px;min-height:275px}
+.ux-page-copy h1{margin:19px 0 18px!important}
+.ux-page-foot{color:#506B57;margin-top:25px}
+.ux-home-hero,.ux-page-hero,.ux-discover-band,.ux-method-identity,.ux-journey{box-shadow:0 13px 30px #24422C10,0 3px 9px #24422C0A}
+.ux-home-copy h1 em{color:#D2ED75}
+.ux-device-progress span{background:linear-gradient(90deg,#4A9762,#8FC788)}
+.ux-discover-band{margin-top:43px}
+.ux-discover-copy h2 em{color:#3F7D50}
+.ux-discover-guide{padding:clamp(28px,3.4vw,47px)}
+.ux-discover-guide h3{font-size:1.4rem!important}
+.ux-guide-step{font-size:.96rem;gap:18px;padding:16px 0}
 .ux-route-card,.ux-source-card,.equal-panel,.method-fact,.method-intro,.info-visual,
-.ux-context-board,.ux-process-screen,.metric-visual{
-  box-shadow:var(--shadow);border-color:var(--line);
-}
-.ux-route-card{margin-bottom:16px;min-height:300px;padding:29px 30px 26px;
-  transition:transform .20s ease,box-shadow .20s ease,border-color .20s ease}
-.ux-route-card:hover{transform:translateY(-4px);box-shadow:0 15px 31px rgba(33,72,42,.14);border-color:#ACCDB2}
-.ux-route-card h3{font-size:1.43rem!important;margin:6px 0 13px!important}
-.ux-route-card p{font-size:.96rem;line-height:1.7}
-.ux-route-note{font-size:.8rem;padding-top:24px;color:#55715D}
-.ux-section-head{gap:9px;margin:52px 0 26px}
-.ux-section-head h2{font-size:clamp(1.95rem,2.55vw,2.6rem)!important}
-.ux-section-head p{font-size:1rem;color:#536B5B}
-/* Strong headline > description, while the numeric KPI remains the main datum. */
-.metric-visual{min-height:181px;padding:25px 25px 23px;background:#fff!important;
-  display:flex;flex-direction:column;gap:0;transition:transform .20s ease,box-shadow .20s ease}
-.metric-visual:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(33,72,42,.12)}
-.metric-top{font-size:1rem;font-weight:850;color:#31513E;align-items:flex-start;line-height:1.35;gap:13px}
-.metric-top>span:first-child{max-width:calc(100% - 42px)}
-.metric-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;
-  color:var(--ink2);background:#EDF4E9;border:1px solid #DDEADD}
-.metric-number{font-size:clamp(1.9rem,2.65vw,2.7rem);font-weight:900;
-  color:var(--ink);margin:19px 0 9px;line-height:1.12;letter-spacing:-.055em;
-  overflow-wrap:normal;word-break:normal}
-.metric-unit{display:inline-block;font-size:.52em;letter-spacing:-.015em;margin-left:6px;vertical-align:baseline}
-.metric-detail{font-size:.83rem;color:#64796A;line-height:1.6;margin-top:auto}
-.metric-visual.positive{border-top:4px solid var(--positive);padding-top:22px}
-.metric-visual.positive .metric-icon{background:#E5F3E8;color:var(--positive)}
-.metric-visual.negative{border-top:4px solid var(--negative);padding-top:22px}
-.metric-visual.negative .metric-icon{background:#FCEDEB;color:var(--negative)}
+.ux-context-board,.ux-process-screen,.metric-visual,.ux-insight-card{
+  border-color:#DAE5D9;box-shadow:0 9px 24px rgba(34,70,44,.085),0 2px 5px rgba(34,70,44,.035)}
+.ux-route-card{min-height:288px;padding:29px 30px 26px;margin-bottom:16px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ux-route-card:hover{transform:translateY(-4px);box-shadow:0 18px 31px rgba(35,72,46,.15);border-color:#B6D2B9}
+.ux-route-card h3{font-size:1.41rem!important;margin:7px 0 12px!important}
+.ux-route-card p{font-size:.96rem;line-height:1.65;color:#4F6254}
+.ux-route-note{font-size:.81rem;color:#4B7054}
+.ux-context-board{min-height:325px;padding:30px;background:#E6F0E4;border-color:#D4E4D2;
+  display:flex;flex-direction:column;justify-content:center;gap:17px}
+.ux-context-home h3{font-size:1.5rem!important;font-weight:850!important;color:#254A3A!important;
+  line-height:1.25!important;letter-spacing:-.035em!important;margin:0!important}
+.ux-context-top{font-size:.72rem;color:#3F6949}
+.ux-context-mid{justify-content:flex-start;gap:12px}
+.ux-context-symbol{display:grid;place-items:center;background:#F8FBF6;border:1px solid #D7E6D2;
+  width:66px;height:66px;border-radius:16px;flex:none}
+.ux-context-mid svg{width:35px;height:35px;color:#284F3A}
+.ux-context-mid .connector{width:36px;max-width:8%;flex:1}
+.ux-context-tags{gap:7px}.ux-context-tags span{font-size:.68rem;padding:9px 10px;background:#FCFEFC}
+.ux-context-foot{color:#3F6550;font-size:.86rem;line-height:1.5}
+.equal-panel{min-height:325px;height:100%;padding:clamp(26px,3vw,40px);background:#FFF}
+.equal-panel h3{font-size:clamp(1.7rem,2vw,2.22rem)!important}
+.equal-panel p{font-size:.95rem;line-height:1.72;color:#4E6657}
+/* Native card containers. No dark hairlines, consistent spacing on filter/CTA. */
+[data-testid="stVerticalBlockBorderWrapper"]{border:1px solid #D5E2D3!important;
+  border-radius:22px!important;background:#FFF!important;box-shadow:0 9px 22px rgba(40,75,47,.07)!important}
+[data-testid="stVerticalBlockBorderWrapper"]>div{background:transparent!important;border:0!important;
+  box-shadow:none!important;border-radius:inherit!important}
+[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"]{row-gap:.9rem}
+.panel-heading{align-items:center;gap:15px;margin:5px 0 15px}
+.panel-heading h3{font-size:1.28rem!important;font-weight:850!important;color:#24432F!important}
+.panel-heading p{font-size:.9rem;color:#566B5A;line-height:1.5;margin-top:6px}
+.panel-icon{width:48px;height:48px;background:#EEF5E9;border-color:#D8E8D3;color:#28533A}
+.metric-visual{min-height:180px;background:#FFF!important;padding:25px 24px 24px;
+  display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.metric-visual:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(34,72,46,.12)}
+.metric-top{font-size:.99rem;font-weight:850;color:#315540;line-height:1.35;gap:10px;align-items:flex-start}
+.metric-top>span:first-child{max-width:calc(100% - 45px)}
+.metric-icon{color:#2A563B;background:#EFF5EA;border:1px solid #DBE9D9;
+  width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center}
+.metric-number{font-size:clamp(1.92rem,2.55vw,2.65rem);font-weight:900;color:#233A2B;
+  overflow-wrap:normal;word-break:normal;margin:18px 0 8px;line-height:1.15}
+.metric-unit{display:inline-block;font-size:.54em;letter-spacing:-.02em;margin-left:6px}
+.metric-detail{font-size:.82rem;line-height:1.5;color:#5B7160;margin-top:auto}
+.metric-visual.positive{border-top:4px solid #39865B;padding-top:22px}
+.metric-visual.negative{border-top:4px solid #C8554F;padding-top:22px}
+.metric-visual.positive .metric-icon{background:#E5F4E9;color:#39865B}
+.metric-visual.negative .metric-icon{background:#FBECEB;color:#C8554F}
 .metric-visual.positive .metric-number{color:#2E7B4F}
 .metric-visual.negative .metric-number{color:#B74C47}
-.metric-visual.soft .metric-icon{background:#EDF1E5}
-.metric-gauge{display:grid;place-items:center;position:relative;width:46px;height:46px;flex:none;color:var(--positive)}
-.metric-gauge svg:first-child{width:46px;height:46px}
+.metric-gauge{width:46px;height:46px;flex:none;position:relative;display:grid;place-items:center;color:#39865B}
+.metric-gauge svg:first-child{width:46px;height:46px}.metric-gauge svg:last-child{position:absolute;width:18px;height:18px}
 .metric-gauge .gauge-track,.metric-gauge .gauge-fill{fill:none;stroke-width:6}
-.metric-gauge .gauge-track{stroke:#E3EEE3}
-.metric-gauge .gauge-fill{stroke:var(--positive);stroke-linecap:round}
-.metric-gauge svg:last-child{position:absolute;inset:14px;width:18px;height:18px}
-.panel-heading{align-items:flex-start;gap:14px;margin:11px 0 21px}
-.panel-heading h3{font-size:1.27rem!important;font-weight:850!important;line-height:1.3!important}
-.panel-heading p{font-size:.88rem;line-height:1.6;margin-top:8px;color:#617363}
-.panel-icon{width:48px;height:48px;border-color:#D3E4D0;background:#EBF4E8}
-.ux-booking-progress-caption{font-size:1rem;color:#4D6656}
-.ux-booking-progress-caption strong{color:#347F51}
-.ux-booking-progress-track{height:13px;background:#DDEBDD}
-.ux-booking-progress{padding-bottom:26px;margin-bottom:28px}
-/* Labels and inputs remain readable in Streamlit's dark and light themes. */
-[data-testid="stDateInput"] label,[data-testid="stDateInput"] label p{
-  color:var(--ink2)!important;font-size:.94rem!important;font-weight:800!important;
-  opacity:1!important;
-}
-[data-testid="stDateInput"] [data-baseweb="input"]{
-  border:1px solid #C4D8C5!important;background:#fff!important;border-radius:13px!important;
-  box-shadow:0 3px 9px rgba(30,65,38,.045)!important;
-}
-[data-testid="stDateInput"] input{color:#233E2D!important;background:#fff!important;
-  -webkit-text-fill-color:#233E2D!important;font-weight:650!important}
-[data-testid="stDateInput"] button{color:#254A3A!important;background:#fff!important}
-[data-testid="stPlotlyChart"]{padding:18px 18px 15px;border-color:var(--line);box-shadow:var(--shadow)}
-[data-testid="stRadio"] label,[data-testid="stRadio"] p{color:var(--ink2)!important;font-weight:750!important}
-.ux-context-board{background:#E8F2E5;border-color:#D6E7D2;min-height:300px}
-.ux-context-top,.ux-context-foot{color:#426B4C}
-.ux-context-tags span{border-color:#CCDCC8}
-.info-visual{padding:25px 26px;margin:14px 0;border-color:var(--line)}
-.info-visual b{font-size:1.1rem;color:var(--ink2)}
-.info-visual p{font-size:.94rem;color:#576B5C}
-.pill-note{background:#EAF2E5;border-color:#D6E6D4;color:#425D48}
-/* Keep the disclaimer distinct and off the decorative skyline. */
-.ux-air-scene{border-color:#D2E2D5;box-shadow:var(--shadow);padding-bottom:66px}
-.ux-air-skyline{bottom:44px;height:92px;opacity:.13}
-.ux-air-disclaimer{left:20px;right:20px;bottom:13px;width:fit-content;max-width:calc(100% - 40px);
-  background:rgba(255,255,255,.88);color:#355A43;border:1px solid #EDF5ED;
-  border-radius:9px;padding:7px 10px;font-size:.73rem;font-weight:750;line-height:1.4}
-.ux-air-data{margin-top:68px}
-/* Useful visual focus for the selected distribution type. */
-.ux-chart-description{font-size:.84rem;color:#5B705E;margin:3px 0 8px;line-height:1.65}
-@media(max-width:850px){
-  .ux-page-hero{min-height:245px}
-  .ux-route-card{min-height:270px}
-  .metric-number{font-size:clamp(1.85rem,3.9vw,2.5rem)}
-}
+.metric-gauge .gauge-track{stroke:#DCEADA}.metric-gauge .gauge-fill{stroke:#39865B;stroke-linecap:round}
+.ux-booking-progress{padding:13px 0 24px;margin:6px 0 25px}
+.ux-booking-progress-caption{color:#41614C;font-size:.98rem}
+.ux-booking-progress-caption strong{color:#28794A}
+.ux-booking-progress-track{background:#DDEADD;height:13px}
+.ux-booking-progress-fill{background:linear-gradient(90deg,#3F915B,#94C783)}
+/* INSIGHT: the right-hand panels show actual information, not icon-only whitespace. */
+.ux-insight-card{padding:25px 28px;min-height:240px;border-radius:20px;border:1px solid #CEDFCB;
+  background:linear-gradient(145deg,#E4F1E3,#F0F7EA);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ux-insight-eyebrow{display:flex;align-items:center;gap:9px;color:#376345;
+  font-size:.72rem;font-weight:850;letter-spacing:.09em}
+.ux-insight-eyebrow svg{height:21px;width:21px}
+.ux-insight-number{font-size:clamp(2.65rem,3vw,3.25rem);font-weight:900;letter-spacing:-.06em;
+  line-height:1.05;color:#234F35;margin-top:13px}
+.ux-insight-number span{font-size:.39em;letter-spacing:0;margin-left:7px}
+.ux-insight-card h4{font-size:1.06rem;font-weight:800;color:#315A3E;margin:1px 0 0}
+.ux-insight-divider{height:1px;background:#C8DEC7;margin:12px 0 6px}
+.ux-insight-card p{font-size:.91rem;color:#425F4C;line-height:1.55;margin:0}
+.ux-insight-card p strong{color:#254A3A}
+.info-visual{padding:22px 24px;margin:13px 0;line-height:1.55;background:#FFF}
+.info-visual b{font-size:1.05rem;color:#274733}
+.info-visual p{font-size:.91rem;color:#526A59}
+.pill-note{background:#E9F2E6;border-color:#D4E7D1;color:#3F6348}
+/* Plotly chart surface and tick/legend contrast. Titles are in panel heading. */
+[data-testid="stPlotlyChart"]{background:#FFF;border:1px solid #D8E4D8;border-radius:20px;
+  padding:14px 14px 10px;box-shadow:0 8px 23px rgba(37,74,49,.075)}
+[data-testid="stPlotlyChart"] .xtick text,[data-testid="stPlotlyChart"] .ytick text,
+[data-testid="stPlotlyChart"] .legendtext{fill:#526858!important;opacity:1!important;font-size:12px!important}
+[data-testid="stPlotlyChart"] .annotation-text{fill:#38664B!important;font-weight:800!important}
+/* Native inputs + portal calendar: force one light, legible visual family. */
+[data-testid="stDateInput"] label,[data-testid="stDateInput"] label p{color:#254A3A!important;
+  font-weight:850!important;font-size:.96rem!important;opacity:1!important}
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stDateInput"] [data-baseweb="input"]>div{background:#FFF!important;
+  color:#254A3A!important;border-color:#C8DAC8!important;border-radius:12px!important}
+[data-testid="stDateInput"] input{background:#FFF!important;color:#254A3A!important;
+  -webkit-text-fill-color:#254A3A!important;font-weight:700!important}
+[data-testid="stDateInput"] button,[data-testid="stDateInput"] svg{color:#254A3A!important}
+[data-baseweb="popover"] [data-baseweb="calendar"],
+[data-baseweb="calendar"],
+[data-baseweb="datepicker"] [data-baseweb="calendar"]{background:#FFF!important;
+  color:#254A3A!important;border:1px solid #D3E1D0!important;
+  border-radius:16px!important;box-shadow:0 18px 40px rgba(35,73,44,.2)!important}
+[data-baseweb="calendar"] [role="grid"],
+[data-baseweb="calendar"] [role="row"],
+[data-baseweb="calendar"] [role="columnheader"]{color:#254A3A!important;background:transparent!important}
+[data-baseweb="calendar"] button{color:#254A3A!important}
+[data-baseweb="calendar"] [aria-disabled="true"]{color:#97A59A!important}
+[data-baseweb="calendar"] [aria-selected="true"],
+[data-baseweb="calendar"] [data-highlighted="true"]{background:#3E8A58!important;color:#FFF!important}
+[data-baseweb="calendar"] [aria-selected="true"] *{color:#FFF!important}
+/* Buttons and disclosures */
+.stButton button,.stDownloadButton button{min-height:48px!important;border-radius:13px!important;
+  font-weight:760!important;box-shadow:0 4px 10px #284A3110!important;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease!important}
+.stButton button[kind="primary"],.stDownloadButton button[kind="primary"]{
+  background:#254A3A!important;border-color:#254A3A!important;color:#FFF!important}
+.stButton button:not([kind="primary"]),.stDownloadButton button:not([kind="primary"]){
+  background:#FFF!important;border:1px solid #C9DAC9!important;color:#254A3A!important}
+.stButton button:hover,.stDownloadButton button:hover{transform:translateY(-3px)!important;
+  box-shadow:0 11px 23px rgba(37,74,49,.16)!important;filter:none!important}
+.stButton button:focus-visible,.stDownloadButton button:focus-visible{outline:3px solid #C9E76B!important;outline-offset:3px!important}
+.st-key-back_home button{background:#E5F0DF!important;border-color:#BDD6BA!important;min-height:44px!important;
+  color:#254A3A!important;justify-content:flex-start!important;padding:8px 18px!important}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
+  background:#254A3A!important;border-color:#254A3A!important;color:#FFF!important}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover{
+  background:#E7F0E2!important;border-color:#CEDFC8!important}
+[data-testid="stExpander"]{background:#FFF!important;border:1px solid #D7E3D5!important;
+  border-radius:16px!important;overflow:hidden;box-shadow:0 5px 17px rgba(39,70,45,.055)}
+[data-testid="stExpander"] summary{color:#254A3A!important;font-size:.96rem;font-weight:750;
+  padding:7px 4px}
+[data-testid="stExpander"] summary:hover{background:#F1F6EE!important}
+[data-testid="stExpander"] svg{color:#315D40!important}
+[data-testid="stRadio"] p,[data-testid="stRadio"] label{color:#254A3A!important;font-weight:750!important}
+/* Native captions, tooltips and dividers must not inherit a ghost-white theme. */
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p,
+[data-testid="stMainBlockContainer"] .stCaptionContainer{color:#506B59!important;opacity:1!important}
+[data-testid="stMarkdownContainer"]>p{color:#526A58!important}
+[data-testid="stMainBlockContainer"] hr,[data-testid="stDivider"] hr{
+  border-color:#D4E1D4!important;opacity:1!important}
+[data-baseweb="calendar"]>div,[data-baseweb="calendar"] [role="gridcell"]{
+  background-color:#FFFFFF!important;color:#254A3A!important}
+[data-baseweb="calendar"] [role="gridcell"][aria-selected="true"]{
+  background-color:#3E8A58!important;color:#FFFFFF!important}
+/* Methodology CTA: consistent light surface, no black boundary. */
+.method-cta{padding:7px 1px 9px}
+.method-cta h3{font-size:1.45rem!important;margin:7px 0!important;color:#254A3A!important}
+.method-cta p{color:#536F5C;font-size:.94rem}
+.ux-method-foot,.ux-process-caption,.ux-source-foot,.small-muted{color:#536C59}
+/* Scene illustration retains data prominence and disclaimer readability. */
+.ux-air-scene{box-shadow:0 9px 24px #24442E12;border-color:#D4E2D5;padding-bottom:66px}
+.ux-air-skyline{bottom:42px;height:90px;opacity:.12}
+.ux-air-disclaimer{bottom:12px;left:18px;right:18px;width:fit-content;
+  max-width:calc(100% - 36px);padding:8px 12px;border:1px solid #DDEBDF;
+  background:#F9FCF7ED;color:#315B40;font-weight:770;font-size:.73rem;
+  line-height:1.45;border-radius:10px}
+.ux-air-data{margin-top:65px}
+@media(max-width:1170px){.ux-context-board,.equal-panel{min-height:310px}}
+@media(max-width:850px){.ux-context-board,.equal-panel{min-height:auto}.ux-context-board{padding:25px}}
 @media(max-width:590px){
-  [data-testid="stMainBlockContainer"]{padding:3.5rem .9rem 2.7rem!important}
-  .ux-topbar{flex-wrap:wrap;gap:12px}
+  [data-testid="stMainBlockContainer"]{padding:3.5rem .95rem 2.7rem!important}
+  .ux-topbar{flex-wrap:wrap;gap:10px}.ux-topbar .ux-wordmark{font-size:1.63rem}
   .ux-topbar-meta{justify-content:flex-start}
-  .ux-topbar .ux-wordmark{font-size:1.6rem}
-  .ux-page-hero{padding:27px 24px;margin-bottom:25px}
+  .ux-page-hero{padding:26px 23px;min-height:245px;margin-bottom:24px}
   .ux-page-copy h1{font-size:2.2rem!important}
-  .metric-visual{min-height:155px}
-  .metric-number{font-size:2.15rem}
-  .ux-air-scene{height:370px}
-  .ux-air-data{margin-top:75px}
-  .ux-air-disclaimer{font-size:.68rem}
+  .metric-visual{min-height:163px}.metric-number{font-size:2.06rem}
+  .ux-context-board{padding:25px}.ux-context-home h3{font-size:1.35rem!important}
+  .ux-context-symbol{height:54px;width:54px}.ux-context-mid svg{height:28px;width:28px}
+  .ux-insight-card{min-height:220px;padding:23px}
+  .ux-air-scene{height:365px}.ux-air-data{margin-top:80px}
+  .ux-air-disclaimer{font-size:.67rem}
 }
 @media(prefers-reduced-motion:reduce){
   .stButton button,.stDownloadButton button,.ux-route-card,.metric-visual{transition:none!important}
   .stButton button:hover,.stDownloadButton button:hover,.ux-route-card:hover,.metric-visual:hover{transform:none!important}
-}
-
-/* Plotly axis labels: enforce contrast even when Streamlit's theme overrides SVG text. */
-[data-testid="stPlotlyChart"] .xtitle,
-[data-testid="stPlotlyChart"] .ytitle{
-  fill:#254A3A!important;
-  color:#254A3A!important;
-  opacity:1!important;
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:15px!important;
-  font-weight:800!important;
-}
-[data-testid="stPlotlyChart"] .xtick text,
-[data-testid="stPlotlyChart"] .ytick text{
-  fill:#425A49!important;
-  opacity:1!important;
-  font-size:12px!important;
 }
 
 </style>""", unsafe_allow_html=True)
@@ -1023,7 +1050,7 @@ if halaman == "Beranda / Kenali Data":
         st.info("Ringkasan data belum dapat dimuat. Periksa sumber data.")
 
     section_head("04", "Dua Sumber, Satu Dashboard", "Data berbeda, dibaca melalui konteks waktu yang sama.")
-    left, right = st.columns(2, gap="medium", vertical_alignment="center")
+    left, right = st.columns(2, gap="medium", vertical_alignment="top")
     with left:
         info_panel(
             "Perjalanan bertemu data kualitas udara",
@@ -1031,10 +1058,15 @@ if halaman == "Beranda / Kenali Data":
             "Data booking membantu membaca aktivitas pemesanan. Pengukuran CPCB menunjukkan konsentrasi PM2.5 di stasiun ITO Delhi. Keduanya dibandingkan berdasarkan tanggal untuk eksplorasi deskriptif, bukan untuk menyimpulkan sebab-akibat.",
         )
     with right:
-        st.markdown(f"""<div class='ux-context-board'><div class='ux-context-top'>DUA SUMBER DATA · SATU PERIODE</div>
-          <div class='ux-context-mid'><span>{ikon_svg('car',58)}</span><span class='connector'></span><span>{ikon_svg('database',58)}</span><span class='connector'></span><span>{ikon_svg('cloud',58)}</span></div>
-          <div class='ux-context-tags'><span>BOOKING 2024</span><span>PM2.5 HARIAN</span><span>ANALISIS DESKRIPTIF</span></div>
-          <div class='ux-context-foot'>Integrasi berdasarkan tanggal, tanpa klaim sebab-akibat.</div></div>""", unsafe_allow_html=True)
+        st.markdown(f"""<div class='ux-context-board ux-context-home'>
+          <div class='ux-context-top'>DUA SUMBER DATA · SATU PERIODE</div>
+          <h3>Satu linimasa, dua perspektif.</h3>
+          <div class='ux-context-mid'><span class='ux-context-symbol'>{ikon_svg('car',42)}</span>
+            <span class='connector'></span><span class='ux-context-symbol'>{ikon_svg('database',42)}</span>
+            <span class='connector'></span><span class='ux-context-symbol'>{ikon_svg('cloud',42)}</span></div>
+          <div class='ux-context-tags'><span>BOOKING 2024</span><span>PM2.5 HARIAN</span><span>DESKRIPTIF</span></div>
+          <div class='ux-context-foot'>Dibaca berdasarkan tanggal yang sama, bukan hubungan sebab-akibat.</div>
+          </div>""", unsafe_allow_html=True)
 
 # ---------------- PAGE: BOOKING ----------------
 elif halaman == "Overview Booking":
@@ -1097,9 +1129,13 @@ elif halaman == "Overview Booking":
                 st.info("Tidak ada booking untuk periode terpilih.")
         with kanan:
             panel_head("car", "Sorotan Periode", "Ringkasan cepat pada rentang tanggal yang sama.")
-            st.markdown(f"""<div class='ux-context-board' style='min-height:152px;height:152px;padding:20px;'><div class='ux-context-top'>BOOKING / RINGKASAN PERIODE</div>
-                 <div class='ux-context-mid' style='justify-content:flex-start;gap:14px;'><span>{ikon_svg('car',48)}</span><span class='connector'></span><span>{ikon_svg('chart',48)}</span></div></div>""", unsafe_allow_html=True)
-            st.markdown(f"<div class='info-visual'><b>{rupiah_integer(tidak)} booking belum selesai</b><p>{bilangan(100-pct)}% dari seluruh booking pada periode terpilih.</p></div>", unsafe_allow_html=True)
+            st.markdown(f"""<article class='ux-insight-card'>
+              <div class='ux-insight-eyebrow'>{ikon_svg('car',19)} BOOKING / RINGKASAN PERIODE</div>
+              <div class='ux-insight-number'>{rupiah_integer(tidak)}</div>
+              <h4>Booking belum selesai</h4>
+              <div class='ux-insight-divider'></div>
+              <p><strong>{bilangan(100-pct)}%</strong> dari seluruh booking periode ini.</p>
+              </article>""", unsafe_allow_html=True)
             if not trend.empty:
                 peak = trend.loc[trend["total_booking"].idxmax()]
                 st.markdown(f"<div class='info-visual'><b>Puncak harian: {rupiah_integer(int(peak['total_booking']))} booking</b><p>{peak['tanggal'].strftime('%d %B %Y')}</p></div>", unsafe_allow_html=True)
@@ -1238,13 +1274,17 @@ elif halaman == "Analisis Kualitas Udara":
                 panel_head("chart", "Grafik Konsentrasi Harian", "Rata-rata PM2.5 harian pada periode aktif." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
                 fig = px.line(udara, x="tanggal", y="pm25", color_discrete_sequence=["#39865B"], labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"})
                 fig.update_traces(line=dict(width=2.8))
-                plot_style(fig, 410, False)
+                plot_style(fig, 410, False, unit_label="PM2.5 / µg/m³")
                 st.plotly_chart(fig, use_container_width=True)
             with p2:
                 panel_head("cloud", "Sorotan Periode", "Pengamatan deskriptif dari data terpilih.")
-                st.markdown(f"""<div class='ux-context-board' style='min-height:152px;height:152px;padding:20px;'><div class='ux-context-top'>STASIUN PEMANTAUAN / ITO DELHI</div>
-                     <div class='ux-context-mid' style='justify-content:flex-start;gap:14px;'><span>{ikon_svg('cloud',48)}</span><span class='connector'></span><span>{ikon_svg('chart',48)}</span></div></div>""", unsafe_allow_html=True)
-                st.markdown(f"<div class='info-visual'><b>Hari dengan konsentrasi tertinggi</b><p>{peak['tanggal'].strftime('%d-%m-%Y')} · {bilangan(puncak)} µg/m³</p></div>", unsafe_allow_html=True)
+                st.markdown(f"""<article class='ux-insight-card'>
+                  <div class='ux-insight-eyebrow'>{ikon_svg('cloud',19)} STASIUN ITO / DELHI</div>
+                  <div class='ux-insight-number'>{bilangan(puncak)}<span>µg/m³</span></div>
+                  <h4>PM2.5 harian tertinggi</h4>
+                  <div class='ux-insight-divider'></div>
+                  <p>Terukur pada <strong>{peak['tanggal'].strftime('%d-%m-%Y')}</strong>.</p>
+                  </article>""", unsafe_allow_html=True)
                 minimum = float(udara["pm25"].min())
                 st.markdown(f"<div class='info-visual'><b>Rentang konsentrasi</b><p>{bilangan(minimum)} hingga {bilangan(puncak)} µg/m³ pada periode terpilih.</p></div>", unsafe_allow_html=True)
 
@@ -1275,12 +1315,12 @@ elif halaman == "Analisis Kualitas Udara":
                 with x1:
                     panel_head("car", "Booking Tidak Selesai", "Jumlah booking tidak selesai per hari.")
                     f1 = px.line(gabung, x="tanggal", y="booking_tidak_selesai", labels={"tanggal": "Tanggal", "booking_tidak_selesai": "Booking Tidak Selesai"}, color_discrete_sequence=["#C8554F"])
-                    plot_style(f1, 340, False)
+                    plot_style(f1, 360, False, unit_label="BOOKING / HARI")
                     st.plotly_chart(f1, use_container_width=True)
                 with x2:
                     panel_head("cloud", "Rata-rata PM2.5", "Konsentrasi PM2.5 harian dari stasiun ITO." if MODE in ("postgresql", "snapshot") else "Data tidak tersedia.")
                     f2 = px.line(gabung, x="tanggal", y="pm25", labels={"tanggal": "Tanggal", "pm25": "PM2.5 (µg/m³)"}, color_discrete_sequence=["#39865B"])
-                    plot_style(f2, 340, False)
+                    plot_style(f2, 360, False, unit_label="PM2.5 / µg/m³")
                     st.plotly_chart(f2, use_container_width=True)
                 st.markdown("<div class='pill-note'>Dua grafik memakai skala berbeda. Kemiripan pola tidak menunjukkan polusi menyebabkan booking gagal. Dataset booking merupakan sampel dan pemantauan udara hanya dari satu stasiun.</div>", unsafe_allow_html=True)
 
@@ -1381,10 +1421,6 @@ elif halaman == "Tentang Data & Metodologi":
           <div class='stat-chip'><b>4</b><span>Tabel fakta</span></div></div>
           <p style='font-size:.82rem'>Total 13 tabel analitis yang saling terhubung.</p>
           </div>""", unsafe_allow_html=True)
-        st.markdown('<div style="height:9px" aria-hidden="true"></div>', unsafe_allow_html=True)
-        with st.expander("Lihat daftar tabel warehouse"):
-            st.markdown("**Fakta:** `fact_perjalanan_selesai`, `fact_pembatalan`, `fact_air_quality`, `fact_ringkasan_harian`.")
-            st.markdown("**Dimensi:** `dim_date`, `dim_datetime_15min`, `dim_customer`, `dim_vehicle_type`, `dim_location`, `dim_booking_status`, `dim_payment_method`, `dim_reason`, `dim_station`.")
     with limits_col:
         st.markdown("""<div class='method-fact'>
           <h3>Batasan Interpretasi</h3>
@@ -1394,8 +1430,12 @@ elif halaman == "Tentang Data & Metodologi":
           <div class='method-limit'><span class='method-dot'>4</span><span>Ilustrasi kondisi udara adalah <b>simbol visual</b>, bukan klasifikasi AQI resmi.</span></div>
           </div>""", unsafe_allow_html=True)
 
+    with st.expander("Lihat daftar tabel warehouse"):
+        st.markdown("**Fakta:** `fact_perjalanan_selesai`, `fact_pembatalan`, `fact_air_quality`, `fact_ringkasan_harian`.")
+        st.markdown("**Dimensi:** `dim_date`, `dim_datetime_15min`, `dim_customer`, `dim_vehicle_type`, `dim_location`, `dim_booking_status`, `dim_payment_method`, `dim_reason`, `dim_station`.")
+
     with st.container(border=True):
-        st.markdown("<div class='method-cta'><h3>Mulai eksplorasi data</h3><p>Pilih analisis sesuai pertanyaan yang ingin kamu jawab dari studi kasus ini.</p></div>", unsafe_allow_html=True)
+        st.markdown("<div class='method-cta'><span class='eyebrow'>LANJUTKAN EKSPLORASI</span><h3>Mulai eksplorasi data</h3><p>Pilih topik dan lanjutkan membaca temuan berdasarkan data historis.</p></div>", unsafe_allow_html=True)
         link1, link2 = st.columns(2, gap="medium")
         with link1:
             st.button("Jelajahi Overview Booking", type="primary", use_container_width=True, on_click=pindah_halaman, args=("Overview Booking",))
